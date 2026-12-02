@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#008AE0">
+<title>Онлайн-анкета · МГТС Код города</title>
+<style>
+  :root{
+    --blue:#008AE0; --blue-d:#0069AE; --blue-dd:#0A3A66; --blue-soft:#E6F4FD; --blue-line:#B9DFF6;
+    --ink:#14263A; --ink-2:#44586D; --ink-3:#7A8CA0; --line:#DCE5EE; --bg:#F2F6FA; --card:#fff;
+    --ok:#1F9D55; --ok-soft:#E5F6EC; --warn:#D98A00; --warn-soft:#FFF3D6; --bad:#D64545; --bad-soft:#FDE8E8;
+    --ff:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --r:14px; --shadow:0 1px 2px rgba(10,58,102,.06),0 8px 28px rgba(10,58,102,.08);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh}
+  .topband{background:linear-gradient(120deg,var(--blue-dd) 0%,var(--blue-d) 45%,var(--blue) 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 78px}
+  .wrap{max-width:780px;margin:0 auto}
+  .brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand-l{display:flex;align-items:center;gap:12px}
+  .logo{background:#fff;border-radius:10px;padding:6px 10px;display:flex;align-items:center;height:42px}
+  .logo img{height:26px;display:block}
+  .brand-t{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.85;font-weight:600}
+  .btn-demo{appearance:none;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:9px 16px;font:600 13.5px/1 var(--ff);cursor:pointer;display:inline-flex;gap:7px;align-items:center;transition:.15s}
+  .invite-banner{margin-top:12px;padding:10px 13px;border-radius:10px;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-dd);font-size:13.5px;line-height:1.4}
+  .invite-banner b{color:var(--blue-d)}
+  .btn-demo:hover{background:rgba(255,255,255,.28)}
+  .btn-demo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .seg{display:flex;margin:22px 0 0;background:rgba(0,0,0,.18);border-radius:12px;padding:4px;gap:4px}
+  .seg button{flex:1;appearance:none;border:0;background:transparent;color:#fff;font:600 15px/1.2 var(--ff);padding:11px 8px;border-radius:9px;cursor:pointer;transition:.15s}
+  .seg button.on{background:#fff;color:var(--blue-d);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .seg button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+  main.wrap{margin-top:-52px;padding:0 14px calc(40px + env(safe-area-inset-bottom))}
+  .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin-bottom:14px;border:1px solid rgba(10,58,102,.05)}
+  .head-card{border-top:5px solid var(--blue)}
+  h1{margin:0 0 6px;font-size:25px;line-height:1.2;color:var(--blue-dd)}
+  .lead{margin:0;color:var(--ink-2);font-size:14.5px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{font-size:12px;font-weight:600;color:var(--blue-d);background:var(--blue-soft);border-radius:999px;padding:4px 10px}
+  h2{margin:0 0 14px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-d)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid .full{grid-column:1/-1}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:18px 15px}h1{font-size:21px}}
+  label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--ink)}
+  .req{color:var(--bad)}
+  select,input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;transition:border-color .15s,box-shadow .15s}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23008AE0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+  select:focus,input:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,138,224,.16)}
+  textarea{min-height:104px;resize:vertical}
+  .other{margin-top:8px;display:none}.other.show{display:block}
+  .q{padding:16px 0;border-top:1px solid var(--line)}
+  .q:first-of-type{border-top:0;padding-top:2px}
+  .q-n{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.04em}
+  .q-name{font-size:12.5px;color:var(--ink-3);margin-top:1px}
+  .q-t{font-size:16px;font-weight:600;margin:3px 0 12px}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .scale input{position:absolute;opacity:0;pointer-events:none}
+  .scale label{display:flex;align-items:center;justify-content:center;min-height:52px;border:1.5px solid var(--line);border-radius:12px;font-size:20px;font-weight:700;color:var(--ink-2);cursor:pointer;background:#fff;transition:.12s;user-select:none;-webkit-tap-highlight-color:transparent}
+  .scale label:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+  .scale input:checked+label{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(0,138,224,.35);transform:translateY(-1px)}
+  .scale input:focus-visible+label{outline:3px solid rgba(0,138,224,.45);outline-offset:2px}
+  .scale-ends{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12px;color:var(--ink-3)}
+  .scale-pick{margin-top:6px;min-height:20px;font-size:13px;font-weight:600;color:var(--blue-d)}
+  .anch{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .anch div{font-size:12px;line-height:1.35;color:var(--ink-2);background:#F6F9FC;border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+  .anch b{display:block;color:var(--blue-d);font-size:11px;letter-spacing:.04em;margin-bottom:2px}
+  @media(max-width:600px){.anch{grid-template-columns:1fr}}
+  .note{font-size:13px;color:var(--ink-2);background:var(--blue-soft);border-radius:10px;padding:10px 12px;margin:0 0 6px}
+  .hint{font-size:12.5px;color:var(--ink-3);margin:5px 0 0}
+  .prio{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#8A5A00;background:var(--warn-soft);border-radius:999px;padding:2px 8px;vertical-align:middle}
+  .ta{margin-top:16px}.ta:first-of-type{margin-top:0}
+  .err{display:none;margin-top:12px;padding:11px 14px;border-radius:10px;background:var(--bad-soft);color:#9B2323;font-size:14px;font-weight:500}
+  .err.show{display:block}
+  .invalid{border-color:var(--bad)!important;box-shadow:0 0 0 4px rgba(214,69,69,.12)!important}
+  .q.invalid-q .q-t{color:var(--bad)}
+  .submit{width:100%;appearance:none;border:0;background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;font:700 17px/1 var(--ff);padding:17px;border-radius:13px;cursor:pointer;box-shadow:0 8px 20px rgba(0,138,224,.35);transition:.15s}
+  .submit:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .submit:disabled{opacity:.7;cursor:progress;transform:none}
+  .submit:focus-visible{outline:3px solid rgba(0,138,224,.5);outline-offset:3px}
+  .foot{text-align:center;font-size:12px;color:var(--ink-3);margin-top:6px}
+  /* result */
+  .result{display:none}.result.show{display:block;animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .ok-banner{display:flex;align-items:center;gap:14px;background:var(--ok-soft);border:1px solid #BFE6CF;border-radius:12px;padding:14px 16px;color:#14683A;font-weight:700;font-size:17px;line-height:1.3}
+  .tick{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+  .tick svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .15s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .light{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:12px;font-weight:700;font-size:18px}
+  .light i{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 5px rgba(255,255,255,.7)}
+  .light small{display:block;font-size:12px;font-weight:600;opacity:.75;letter-spacing:.04em;text-transform:uppercase}
+  .light.green{background:var(--ok-soft);color:#14683A}.light.green i{background:var(--ok)}
+  .light.yellow{background:var(--warn-soft);color:#7A5200}.light.yellow i{background:#F2B01E}
+  .light.red{background:var(--bad-soft);color:#9B2323}.light.red i{background:var(--bad)}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media(max-width:600px){.kv{grid-template-columns:1fr}}
+  .kv div{background:#F6F9FC;border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+  .kv span{display:block;font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+  .kv b{font-size:16px}
+  .kv p{margin:3px 0 0;font-size:13px;color:var(--ink-2)}
+  .kv .wide{grid-column:1/-1}
+  .rec{margin-top:12px;border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 11px 11px 0;padding:12px 14px;font-size:14.5px}
+  .rec b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-d);margin-bottom:3px}
+  .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .actions a,.actions button{flex:1 1 220px;text-align:center;text-decoration:none;font:700 16px/1.2 var(--ff);padding:15px 16px;border-radius:12px;cursor:pointer}
+  .btn-main{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;border:0;box-shadow:0 8px 20px rgba(0,138,224,.32)}
+  .btn-main:hover{filter:brightness(1.07)}
+  .btn-sec{background:#fff;color:var(--blue-d);border:1.5px solid var(--blue-line)}
+  .btn-sec:hover{background:var(--blue-soft)}
+  noscript{display:block;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="topband">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-l">
+        <div class="logo"><img id="brandLogo" src="../mgts_logo.svg" alt="МГТС" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/mgts_logo.svg'}else{this.parentNode.style.display='none'}"></div>
+        <span class="brand-t">Код города · онлайн-анкета</span>
+      </div>
+      <button type="button" class="btn-demo" id="fill-demo" title="Заполнить анкету реалистичным примером: ST-06 · Месяц 1 · IT">✨ Заполнить тестовым примером</button>
+    </div>
+    <div class="seg" role="tablist" aria-label="Тип анкеты">
+      <button type="button" role="tab" data-role="intern" id="tab-intern">Анкета стажёра</button>
+      <button type="button" role="tab" data-role="mentor" id="tab-mentor">Анкета наставника</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <noscript>Для заполнения анкеты включите JavaScript.</noscript>
+  <div id="formArea"></div>
+  <section class="card result" id="result" aria-live="polite"></section>
+  <p class="foot">Ответы обезличиваются автоматически: ФИО, телефоны и e-mail скрываются до анализа.</p>
+</main>
+
+<script>
+(function(){
+  'use strict';
+  var API_BASE = location.protocol === 'file:'
+    ? 'http://localhost:8000'
+    : (location.pathname || '').replace(/\/form\/(intern|mentor)\/?$/, '').replace(/\/form\.html$/, '').replace(/\/+$/, '');
+  var INTERN_IDS = ['ST-01','ST-02','ST-03','ST-04','ST-05','ST-06'];
+  var MENTOR_IDS = ['MN-01','MN-02','MN-03','MN-04','MN-05','MN-06'];
+  var DEPTS = ['Технический блок','Коммерческий блок','Административный блок','HR-блок','IT'];
+  var PERIODS = ['Месяц 1','Месяц 2','Месяц 3','Месяц 4','Месяц 5','Месяц 6'];
+  var AGREE = ['совсем не согласен','скорее не согласен','частично согласен / частично не согласен','скорее согласен','полностью согласен'];
+
+  var CFG = {
+    intern: {
+      title: 'Пульс-опрос стажёра МГТС',
+      lead: 'Оцените, насколько вы согласны с каждым утверждением. Это займёт около двух минут — ответы помогают HR вовремя поддержать вас на стажировке.',
+      chips: ['7 шкал 1–5','2 открытых вопроса','~2 минуты'],
+      scalesTitle: 'Количественная оценка опыта стажировки',
+      scaleNote: 'Шкала согласия: 1 — совсем не согласен; 2 — скорее не согласен; 3 — частично согласен / частично не согласен; 4 — скорее согласен; 5 — полностью согласен.',
+      scales: [
+        ['Понятность задач','Мне понятно, каких результатов от меня ожидают по текущим задачам.'],
+        ['Поддержка и обратная связь наставника','Я получаю достаточно поддержки и обратной связи от наставника.'],
+        ['Комфортность нагрузки','Моя текущая загрузка комфортна и позволяет качественно выполнять задачи.'],
+        ['Интерес к задачам','Мне интересны задачи, над которыми я работаю.'],
+        ['Профессиональное развитие','Я чувствую, что в процессе стажировки развиваю полезные для себя навыки.'],
+        ['Взаимодействие с командой','Мне комфортно взаимодействовать с командой.'],
+        ['Общая удовлетворенность стажировкой','В целом я доволен тем, как проходит моя стажировка.']
+      ],
+      texts: [
+        ['Сложности за период','С какими сложностями вы столкнулись за последний период стажировки?','',false],
+        ['Что мешает работать и развиваться','Есть ли что-то в задачах, взаимодействии с наставником или командой, что сейчас мешает вам эффективно работать и развиваться?','Приоритетное поле для HR — пишите так, как есть: именно здесь видны ранние сигналы.',true]
+      ],
+      demo: { id:'ST-06', dept:'IT', period:'Месяц 1', scores:[4,3,2,4,4,5,3],
+        texts:['Много нового в рабочих инструментах: не сразу разобрался, как устроено согласование задач между командами.','Иногда не хватает быстрой обратной связи, когда наставник занят на проектах; нагрузка в конце месяца была высокой.'] }
+    },
+    mentor: {
+      title: 'Анкета наставника МГТС',
+      lead: 'Оцените работу стажёра за контрольный период по шкале 1–5. Оценки 2 и 4 — промежуточные значения между описанными уровнями.',
+      chips: ['6 шкал 1–5 с якорями 1/3/5','2 открытых вопроса','~3 минуты'],
+      scalesTitle: 'Количественная оценка стажёра',
+      scaleNote: 'Ориентируйтесь на расшифровку шкалы под каждым вопросом: 1, 3 и 5 баллов описаны, 2 и 4 — промежуточные значения.',
+      scales: [
+        ['Понимание задач и ожиданий','Насколько стажер понимает поставленные задачи и ожидаемый результат?',
+          ['Часто не понимает задачу и ожидаемый результат даже после пояснений','Понимает типовые задачи; по новым или сложным задачам требуются уточнения','Быстро понимает цель и ожидаемый результат, задает необходимые уточняющие вопросы']],
+        ['Качество выполнения задач','Насколько качественно стажер выполняет поставленные задачи?',
+          ['Результат регулярно требует существенной доработки','Результат в целом соответствует требованиям, возможны отдельные доработки','Стабильно выполняет задачи качественно, результат требует минимальных корректировок']],
+        ['Самостоятельность','Насколько самостоятельно стажер выполняет поставленные задачи?',
+          ['Требуется постоянное сопровождение и контроль','Самостоятельно выполняет типовые задачи, обращается за помощью в сложных ситуациях','Самостоятельно организует работу и решает задачи в рамках своей зоны ответственности']],
+        ['Соблюдение сроков и организация работы','Насколько стажер соблюдает сроки и организует свою работу?',
+          ['Регулярно нарушает сроки или не сообщает о рисках','В основном соблюдает сроки и сообщает о возникающих сложностях','Стабильно соблюдает сроки, заранее обозначает риски и организует свою работу']],
+        ['Вовлеченность и инициативность','Насколько стажер вовлечен в работу и проявляет инициативу?',
+          ['Включается в работу преимущественно после напоминаний','Вовлечен в поставленные задачи и выполняет необходимый объем работы','Проявляет инициативу, предлагает идеи и дополнительные способы решения задач']],
+        ['Взаимодействие с наставником и командой','Насколько эффективно стажер взаимодействует с наставником и командой?',
+          ['Возникают регулярные сложности в коммуникации и работе с обратной связью','Корректно взаимодействует с коллегами и воспринимает обратную связь','Конструктивно взаимодействует с командой и использует обратную связь в работе']]
+      ],
+      texts: [
+        ['Комментарий о работе за период','Опишите, как стажер проявил себя за последний период: что получилось хорошо и с какими сложностями он столкнулся?','',false],
+        ['Сложности / ситуации для внимания','Есть ли сложности или ситуации, на которые, по вашему мнению, стоит обратить внимание? Если да, кратко опишите.','Необязательно, но именно эти ситуации HR разбирает в первую очередь.',true]
+      ],
+      demo: { id:'ST-06', mentor:'MN-06', dept:'IT', period:'Месяц 1', scores:[4,3,3,4,4,4],
+        texts:['Быстро включился в задачи, аккуратно оформляет результаты; по новым инструментам пока нужны уточнения.','Периодически переспрашивает по приоритетам; стоит обсудить нагрузку в конце месяца.'] }
+    }
+  };
+
+  var role = 'intern';
+  var $ = function(id){ return document.getElementById(id); };
+  var area = $('formArea'), resultEl = $('result');
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  function detectRole(){
+    var m = location.pathname.match(/\/form\/(intern|mentor)\/?$/);
+    if (m) return m[1];
+    var q = new URLSearchParams(location.search).get('role');
+    return q === 'mentor' ? 'mentor' : 'intern';
+  }
+
+  function idField(name, label, ids){
+    return '<div><label class="lbl" for="f-'+name+'">'+label+' <span class="req">*</span></label>' +
+      '<select id="f-'+name+'" name="'+name+'" required><option value="">Выберите…</option>' +
+      ids.map(function(v){ return '<option>'+v+'</option>'; }).join('') +
+      '<option value="__other">Другой ID</option></select>' +
+      '<input type="text" class="other" id="f-'+name+'-o" placeholder="Введите ID, например '+ids[0]+'" autocomplete="off" maxlength="40"></div>';
+  }
+
+  function scaleHtml(c, i, mentorMode){
+    var key = c[0], stmt = c[1], anch = c[2], h = '';
+    h += '<div class="q" data-q="'+i+'"><div class="q-n">ВОПРОС '+(i+1)+' ИЗ '+CFG[role].scales.length+'</div>' +
+         '<div class="q-name">'+esc(key)+'</div><div class="q-t">'+esc(stmt)+'</div>' +
+         '<div class="scale" role="radiogroup" aria-label="'+esc(key)+'">';
+    for (var v = 1; v <= 5; v++)
+      h += '<input type="radio" name="s'+i+'" id="s'+i+'_'+v+'" value="'+v+'"><label for="s'+i+'_'+v+'" aria-label="'+v+'">'+v+'</label>';
+    h += '</div>';
+    if (mentorMode){
+      h += '<div class="anch"><div><b>1 БАЛЛ</b>'+esc(anch[0])+'</div><div><b>3 БАЛЛА</b>'+esc(anch[1])+'</div><div><b>5 БАЛЛОВ</b>'+esc(anch[2])+'</div></div>';
+    } else {
+      h += '<div class="scale-ends"><span>1 — '+AGREE[0]+'</span><span>5 — '+AGREE[4]+'</span></div>';
+    }
+    h += '<div class="scale-pick" id="pick'+i+'"></div></div>';
+    return h;
+  }
+
+  function readParams(){
+    var q = new URLSearchParams(location.search);
+    return {
+      pair: (q.get('pair') || q.get('intern') || '').trim(),
+      mentor: (q.get('mentor') || '').trim(),
+      dept: (q.get('dept') || '').trim(),
+      period: (q.get('period') || q.get('month') || '').trim()
+    };
+  }
+
+  function applyQueryPrefill(){
+    var p = readParams();
+    if (p.pair) setSelectOrAdd('f-intern', p.pair);
+    if (p.mentor && role === 'mentor') setSelectOrAdd('f-mentor', p.mentor);
+    if (p.dept) setSelectOrAdd('f-dept', p.dept);
+    if (p.period) {
+      setSelectOrAdd('f-period', p.period);
+    } else if (p.pair) {
+      // Постоянная ссылка без фиксированного месяца: подбираем следующий незаполненный месяц для этой роли
+      setSelectOrAdd('f-period', 'Месяц 1');
+      fetch(API_BASE + '/api/survey-status', { cache: 'no-store' })
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(st){
+          var row = st && Array.isArray(st.pairs) ? st.pairs.filter(function(x){ return x && x.pair_id === p.pair; })[0] : null;
+          if (!row || !Array.isArray(row.periods)) return;
+          var key = role === 'mentor' ? 'mentor' : 'intern';
+          var filled = row.periods.filter(function(c){ return c && c[key]; }).map(function(c){ return c.month_index; });
+          var nextIdx = 0;
+          while (nextIdx < PERIODS.length - 1 && filled.indexOf(nextIdx) >= 0) nextIdx++;
+          var nextPeriod = PERIODS[nextIdx] || 'Месяц 1';
+          if ($('f-period')) setSelectOrAdd('f-period', nextPeriod);
+          var noteEl = $('autoPeriodNote');
+          if (noteEl && filled.length) {
+            noteEl.textContent = ' · Уже сдано месяцев: ' + filled.length + ' из 6 → автоматически выбран ' + nextPeriod;
+          }
+        })
+        .catch(function(){});
+    }
+  }
+
+  function build(){
+    var c = CFG[role], mentor = role === 'mentor', p = readParams();
+    document.title = c.title + ' · Код города';
+    $('tab-intern').classList.toggle('on', !mentor);
+    $('tab-mentor').classList.toggle('on', mentor);
+    $('tab-intern').setAttribute('aria-selected', String(!mentor));
+    $('tab-mentor').setAttribute('aria-selected', String(mentor));
+    var inviteHtml = p.pair
+      ? '<div class="invite-banner"><b>Постоянная ссылка пары ' + esc(p.pair) + (p.mentor ? ' ↔ ' + esc(p.mentor) : '') + '</b>' +
+        (p.dept || p.period ? ' · ' + esc([p.dept, p.period].filter(Boolean).join(' · ')) : '') +
+        '<span id="autoPeriodNote"></span>' +
+        '<br>Поля пары уже заполнены — ответ автоматически объединится с анкетой ' + (mentor ? 'стажёра' : 'наставника') + ' в одно досье.</div>'
+      : '';
+    var h = '<form id="theForm" novalidate>' +
+      '<section class="card head-card"><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.lead)+'</p>' +
+      '<div class="chips">'+c.chips.map(function(x){ return '<span class="chip">'+esc(x)+'</span>'; }).join('')+'</div>' + inviteHtml + '</section>' +
+      '<section class="card"><h2>Технические поля</h2><div class="grid">' +
+      (mentor ? idField('mentor','ID наставника',MENTOR_IDS) + idField('intern','ID стажера',INTERN_IDS)
+              : idField('intern','ID стажера',INTERN_IDS) + '<div></div>') +
+      '<div><label class="lbl" for="f-dept">Подразделение / направление стажировки <span class="req">*</span></label><select id="f-dept" required><option value="">Выберите…</option>' +
+        DEPTS.map(function(v){ return '<option>'+v+'</option>'; }).join('') + '</select></div>' +
+      '<div><label class="lbl" for="f-period">Контрольный период <span class="req">*</span></label><select id="f-period" required><option value="">Выберите…</option>' +
+        PERIODS.map(function(v){ return '<option>'+v+'</option>'; }).join('') + '</select></div>' +
+      '</div></section>' +
+      '<section class="card"><h2>'+esc(c.scalesTitle)+'</h2><p class="note">'+esc(c.scaleNote)+'</p>' +
+      c.scales.map(function(s,i){ return scaleHtml(s,i,mentor); }).join('') + '</section>' +
+      '<section class="card"><h2>Открытые вопросы</h2>' +
+      c.texts.map(function(t,i){
+        return '<div class="ta"><label class="lbl" for="t'+i+'">'+esc(t[1])+(t[3] ? '<span class="prio">приоритетное поле для HR</span>' : '')+'</label>' +
+               '<textarea id="t'+i+'" rows="4" maxlength="4000" placeholder="Ваш ответ…"></textarea>' + (t[2] ? '<p class="hint">'+esc(t[2])+'</p>' : '') + '</div>';
+      }).join('') + '</section>' +
+      '<div class="err" id="err" role="alert"></div>' +
+      '<button type="submit" class="submit" id="submitBtn">Отправить анкету</button>' +
+      '</form>';
+    area.innerHTML = h;
+    area.style.display = '';
+    resultEl.className = 'card result'; resultEl.innerHTML = '';
+    wire();
+    applyQueryPrefill();
+  }
+
+  function wire(){
+    var form = $('theForm');
+    ['intern','mentor'].forEach(function(n){
+      var sel = $('f-'+n); if (!sel) return;
+      sel.addEventListener('change', function(){
+        var o = $('f-'+n+'-o'); o.classList.toggle('show', sel.value === '__other');
+        if (sel.value === '__other') o.focus();
+      });
+    });
+    CFG[role].scales.forEach(function(s,i){
+      for (var v = 1; v <= 5; v++) (function(v){
+        $('s'+i+'_'+v).addEventListener('change', function(){
+          showPick(i, v);
+          form.querySelector('[data-q="'+i+'"]').classList.remove('invalid-q');
+        });
+      })(v);
+    });
+    form.addEventListener('input', function(e){ e.target.classList && e.target.classList.remove('invalid'); });
+    form.addEventListener('submit', function(e){ e.preventDefault(); submit(); });
+  }
+
+  function showPick(i, v){
+    var t = role === 'intern' ? v + ' — ' + AGREE[v-1]
+          : (v === 2 || v === 4 ? v + ' — промежуточное значение' : v + ' — ' + (v===1?'уровень «1 балл»':v===3?'уровень «3 балла»':'уровень «5 баллов»'));
+    $('pick'+i).textContent = 'Выбрано: ' + t;
+  }
+
+  function idValue(n){
+    var sel = $('f-'+n); if (!sel) return '';
+    return sel.value === '__other' ? $('f-'+n+'-o').value.trim() : sel.value;
+  }
+
+  function fail(msg, el){
+    var e = $('err'); e.textContent = msg; e.classList.add('show');
+    if (el){ el.classList.add('invalid'); el.scrollIntoView({behavior:'smooth',block:'center'}); try{ el.focus({preventScroll:true}); }catch(_){} }
+    return null;
+  }
+
+  function collect(){
+    $('err').classList.remove('show');
+    var c = CFG[role], out = { subscores:{}, text_fields:{} };
+    var needs = role === 'mentor' ? ['mentor','intern'] : ['intern'];
+    for (var k = 0; k < needs.length; k++){
+      var n = needs[k], sel = $('f-'+n), label = n === 'mentor' ? 'ID наставника' : 'ID стажера';
+      if (!sel.value) return fail('Выберите «'+label+'».', sel);
+      if (sel.value === '__other' && !idValue(n)) return fail('Введите «'+label+'».', $('f-'+n+'-o'));
+    }
+    if (!$('f-dept').value) return fail('Выберите подразделение / направление стажировки.', $('f-dept'));
+    if (!$('f-period').value) return fail('Выберите контрольный период.', $('f-period'));
+    for (var i = 0; i < c.scales.length; i++){
+      var ch = area.querySelector('input[name="s'+i+'"]:checked');
+      if (!ch){
+        var q = area.querySelector('[data-q="'+i+'"]'); q.classList.add('invalid-q');
+        fail('Поставьте оценку в вопросе '+(i+1)+' из '+c.scales.length+'.');
+        q.scrollIntoView({behavior:'smooth',block:'center'});
+        return null;
+      }
+      out.subscores[c.scales[i][0]] = +ch.value;
+    }
+    c.texts.forEach(function(t,i){
+      var v = $('t'+i).value.trim(); if (v) out.text_fields[t[0]] = v;
+    });
+    var p = readParams();
+    out.pair_id = idValue('intern');
+    out.mentor_id = role === 'mentor' ? idValue('mentor') : (p.mentor || '');
+    out.dept = $('f-dept').value;
+    out.month_label = $('f-period').value;
+    return out;
+  }
+
+  function uuid(){
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'web-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function errText(res, data){
+    var d = data && data.detail;
+    if (typeof d === 'string') return d;
+    if (Array.isArray(d)) return d.map(function(x){ return (x && (x.msg || x.message)) || ''; }).filter(Boolean).join('; ') || 'Проверьте заполнение анкеты.';
+    return 'Сервер вернул ошибку ' + res.status + '.';
+  }
+
+  function submit(){
+    var d = collect(); if (!d) return;
+    var btn = $('submitBtn'); btn.disabled = true; btn.textContent = 'Отправляем…';
+    var body = {
+      submission_id: uuid(), pair_id: d.pair_id, mentor_id: d.mentor_id, dept: d.dept, role: role,
+      month_label: d.month_label, subscores: d.subscores, text_fields: d.text_fields,
+      comment: Object.keys(d.text_fields).map(function(k){ return d.text_fields[k]; }).join('\n'),
+      source: 'web_form', submitted_at: new Date().toISOString()
+    };
+    var t0 = performance.now();
+    fetch(API_BASE + '/api/forms/webhook', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) })
+      .then(function(res){ return res.json().catch(function(){ return null; }).then(function(data){ return { res:res, data:data }; }); })
+      .then(function(r){
+        if (!r.res.ok) throw new Error(errText(r.res, r.data));
+        showResult(r.data, d, Math.round(performance.now() - t0));
+      })
+      .catch(function(e){
+        btn.disabled = false; btn.textContent = 'Отправить анкету';
+        var msg = e && e.message && !/Failed to fetch|NetworkError|Load failed/i.test(e.message) ? e.message : 'Не удалось связаться с сервером. Проверьте соединение и попробуйте ещё раз.';
+        fail('⚠ ' + msg);
+      });
+  }
+
+  var LIGHT = { ok:'green', growth:'green', watch:'yellow', risk:'red' };
+  var LIGHT_LABEL = { green:'Положительная оценка', yellow:'Зона внимания', red:'Критичный сигнал' };
+
+  function showResult(data, d, clientMs){
+    var pair = data.pair || {}, a = pair.analysis || {};
+    var month = (a.monthly_traffic_light || []).filter(function(m){ return m.label === d.month_label; })[0];
+    var light = (month && month.light) || LIGHT[a.status] || 'green';
+    var lightLabel = (month && month.light_label) || LIGHT_LABEL[light];
+    var vals = Object.keys(d.subscores).map(function(k){ return d.subscores[k]; });
+    var avg = vals.length ? (vals.reduce(function(x,y){ return x + y; }, 0) / vals.length) : null;
+    var ms = data.pipeline_ms && data.pipeline_ms.total != null ? Math.max(1, Math.round(data.pipeline_ms.total)) : clientMs;
+    var dg = a.probable_diagnosis || {}, tv = a.trend_vector || {};
+    var pid = pair.id || d.pair_id;
+    var verb = data.duplicate ? 'Анкета уже была получена ранее (повторная отправка не создала дубль)' : 'Анкета принята и обработана за ' + ms + ' мс!';
+    var h = '<div class="ok-banner"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>' + esc(verb) + '</span></div>' +
+      '<div class="light ' + light + '"><i></i><div><small>Светофор · ' + esc(d.month_label) + '</small>' + esc(lightLabel) + '</div></div>' +
+      '<div class="kv">' +
+        '<div><span>Вектор динамики</span><b>' + esc((tv.arrow || '→') + ' ' + (tv.label || 'Ровная динамика')) + '</b>' + (tv.detail ? '<p>' + esc(tv.detail) + '</p>' : '') + '</div>' +
+        '<div><span>Средняя оценка</span><b>' + (avg == null ? '—' : avg.toFixed(2).replace('.', ',') + ' из 5') + '</b><p>ПДн обезличено: ' + (data.pii_redacted || 0) + '</p></div>' +
+        '<div class="wide"><span>Предполагаемый диагноз</span><b>' + esc(dg.title || a.cause_label || '—') + '</b>' + (dg.detail ? '<p>' + esc(dg.detail) + '</p>' : '') + '</div>' +
+      '</div>' +
+      '<div class="rec"><b>Рекомендация HR</b>' + esc(dg.recommendation || a.hr_action || 'Продолжайте регулярный контакт и следите за динамикой.') + '</div>';
+    (data.warnings || []).forEach(function(w){ h += '<p class="hint">ℹ ' + esc(w) + '</p>'; });
+    var mNum = /(\d+)/.exec(d.month_label || '');
+    var mIdx = mNum ? Math.max(0, parseInt(mNum[1], 10) - 1) : 0;
+    var dossierHref = (API_BASE || '') + '/#pair=' + encodeURIComponent(pid) + '&month=' + mIdx;
+    var otherRole = role === 'intern' ? 'mentor' : 'intern';
+    var pq = new URLSearchParams();
+    pq.set('pair', pid);
+    if (d.mentor_id || (pair && pair.mentorId)) pq.set('mentor', d.mentor_id || pair.mentorId);
+    if (d.dept) pq.set('dept', d.dept);
+    var partnerHref = (API_BASE || '') + '/form/' + otherRole + '?' + pq.toString();
+    var partnerLabel = otherRole === 'mentor' ? 'Заполнить парную анкету наставника →' : 'Заполнить парную анкету стажёра →';
+    h += '<div class="actions"><a class="btn-main" id="openDossier" href="' + esc(dossierHref) + '">Открыть досье ' + esc(pid) + ' (' + esc(d.month_label) + ') →</a>' +
+         '<a class="btn-sec" id="openPartner" href="' + esc(partnerHref) + '">' + partnerLabel + '</a>' +
+         '<button type="button" class="btn-sec" id="again">Отправить ещё одну анкету</button></div>';
+    resultEl.innerHTML = h;
+    resultEl.className = 'card result show';
+    area.style.display = 'none';
+    $('again').addEventListener('click', function(){ build(); window.scrollTo({top:0,behavior:'smooth'}); });
+    resultEl.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  function setSelect(id, value){
+    var sel = $(id); if (!sel) return;
+    sel.value = value;
+    if (sel.value !== value) sel.value = '';
+    sel.dispatchEvent(new Event('change'));
+  }
+
+  function setSelectOrAdd(id, value){
+    var sel = $(id); if (!sel || !value) return;
+    sel.value = value;
+    if (sel.value !== value) {
+      var opt = document.createElement('option');
+      opt.value = value; opt.textContent = value;
+      var other = sel.querySelector('option[value="__other"]');
+      if (other) sel.insertBefore(opt, other); else sel.appendChild(opt);
+      sel.value = value;
+    }
+    sel.dispatchEvent(new Event('change'));
+  }
+
+  function fillDemo(){
+    if (resultEl.classList.contains('show')) build();
+    var dm = CFG[role].demo, p = readParams();
+    setSelectOrAdd('f-intern', p.pair || dm.id);
+    if (role === 'mentor') setSelectOrAdd('f-mentor', p.mentor || dm.mentor);
+    setSelectOrAdd('f-dept', p.dept || dm.dept); setSelectOrAdd('f-period', p.period || dm.period);
+    dm.scores.forEach(function(v,i){ var r = $('s'+i+'_'+v); r.checked = true; r.dispatchEvent(new Event('change')); });
+    dm.texts.forEach(function(t,i){ $('t'+i).value = t; });
+    $('err').classList.remove('show');
+    area.querySelectorAll('.invalid,.invalid-q').forEach(function(x){ x.classList.remove('invalid','invalid-q'); });
+    $('submitBtn').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  function switchRole(r){
+    if (r === role && !resultEl.classList.contains('show')) return;
+    role = r;
+    try {
+      if (/\/form\/(intern|mentor)\/?$/.test(location.pathname)) history.replaceState(null, '', API_BASE + '/form/' + r + location.search);
+      else {
+        var qs = new URLSearchParams(location.search); qs.set('role', r);
+        history.replaceState(null, '', '?' + qs.toString());
+      }
+    } catch (_) {}
+    build();
+  }
+
+  $('tab-intern').addEventListener('click', function(){ switchRole('intern'); });
+  $('tab-mentor').addEventListener('click', function(){ switchRole('mentor'); });
+  $('fill-demo').addEventListener('click', fillDemo);
+  role = detectRole();
+  build();
+})();
+</script>
+</body>
+</html>

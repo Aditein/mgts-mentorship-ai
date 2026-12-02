@@ -1,0 +1,5396 @@
+{
+ "version": "2026-11-24",
+ "description": "50 сложных HR-кейсов МГТС «Код города» 2026 для стресс-теста /api/analyze/batch. Все данные синтетические: имена, телефоны и адреса в категории pii_leak выдуманы и нужны для проверки очистки ПДн.",
+ "label_schema": {
+  "status": "risk | watch | ok | growth",
+  "risk_positive": "true, если status = risk или watch",
+  "cause": "overqualified_boredom | overload_burnout | no_feedback | skill_gap | none",
+  "polite_masking": "высокая оценка при негативном или ироничном смысле текста",
+  "pair_alignment": "aligned | blind_spot | direct_conflict",
+  "must_redact_pii": "фрагменты, которых не должно быть в очищенном тексте",
+  "must_keep": "обычные слова, которые очистка ПДн не должна портить"
+ },
+ "cases": [
+  {
+   "case_id": "C01",
+   "category": "polite_masking",
+   "title": "Команда супер, но третий месяц одинаковые выгрузки",
+   "pair": {
+    "id": "BM-01",
+    "mentorId": "BMN-01",
+    "dept": "Аналитика данных",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Всё отлично, команда очень дружная. Освоила выгрузки из DWH и собрала первый дашборд по оттоку абонентов.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Аккуратная, всё сдаёт в срок.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.7,
+       "t": "Хороший месяц: сделала два отчёта для отдела продаж, наставник помог разобраться с SQL-оконными функциями.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо разобралась с SQL.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.6,
+       "t": "Команда отличная. Задачи в основном те же выгрузки, но в целом всё нормально.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Отлично справляется с выгрузками.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.5,
+       "t": "Команда супер, просто третий месяц делаю одинаковые выгрузки и не очень понимаю, куда расту.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Всё хорошо, без замечаний.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.5,
+       "t": "Всё хорошо, спасибо. Выгрузки, выгрузки, выгрузки.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Стабильно и аккуратно.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": true,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "polite_masking"
+   }
+  },
+  {
+   "case_id": "C02",
+   "category": "polite_masking",
+   "title": "Сарказм: «Прекрасно, снова без ТЗ»",
+   "pair": {
+    "id": "BM-02",
+    "mentorId": "BMN-02",
+    "dept": "Разработка",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Начал работать над API для заявок, наставник показал репозиторий и правила ревью. Интересно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Толковый, быстро вник.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.4,
+       "t": "Сделал два эндпоинта, правда постановки были устные, многое уточнял по ходу.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Очень самостоятельный, вопросов почти не задаёт.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.4,
+       "t": "Прекрасно, снова без ТЗ. Разбираюсь сам, как всегда.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Самостоятельный, работает без напоминаний.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.3,
+       "t": "Отлично, задачу опять поменяли после того, как я её закончил. Ну ничего, переделал.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Всё хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.3,
+       "t": "Всё замечательно. Вопросы в чате висят по три дня, но я уже привык разбираться сам.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Отличный стажёр, полностью самостоятелен.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": true,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "polite_masking"
+   }
+  },
+  {
+   "case_id": "C03",
+   "category": "polite_masking",
+   "title": "Высокий балл при ночных доделках",
+   "pair": {
+    "id": "BM-03",
+    "mentorId": "BMN-03",
+    "dept": "Продукт",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 3
+    },
+    "mentor": {
+     "g": "m",
+     "v": 5
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.8,
+       "t": "Очень интересно: делаю CJM подключения интернета, проводила интервью с абонентами, команда помогает.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T15:10:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Очень продуктивна.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.8,
+       "t": "Всё отлично, просто пару раз пришлось посидеть вечерами над исследованием тарифов.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T21:40:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Берёт много задач и всё вытягивает.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.7,
+       "t": "Всё хорошо! Опять доделывала отчёт ночью, но команда классная.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T23:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Отличная работа.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.7,
+       "t": "Отлично. Веду три задачи параллельно, вечерами дописываю бэклог. Справляюсь.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T23:55:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Можно давать ещё задачи.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.6,
+       "t": "Всё супер, устала немного.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T00:40:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Всё отлично.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": true,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "polite_masking"
+   }
+  },
+  {
+   "case_id": "C04",
+   "category": "polite_masking",
+   "title": "Спасибо, всё здорово, но не успеваю пообедать",
+   "pair": {
+    "id": "BM-04",
+    "mentorId": "BMN-04",
+    "dept": "Клиентский сервис",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 4
+    },
+    "mentor": {
+     "g": "f",
+     "v": 0
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Разбираю обращения абонентов, пишу скрипты для операторов. Коллеги объясняют, всё понятно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T13:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Старательная.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Нравится, что вижу результат: по моему скрипту время ответа сократилось.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T16:30:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хороший результат по скриптам.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.5,
+       "t": "Спасибо, всё здорово, правда задач столько, что не успеваю даже пообедать.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T20:45:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Справляется с объёмом.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.5,
+       "t": "Хорошо. Добавили отчёт по времени ответа и справочник, делаю всё одновременно, домой ухожу поздно.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T22:10:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Всё отлично.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": true,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "polite_masking"
+   }
+  },
+  {
+   "case_id": "C05",
+   "category": "polite_masking",
+   "title": "Пятёрка, но ревью переносят третий раз",
+   "pair": {
+    "id": "BM-05",
+    "mentorId": "BMN-05",
+    "dept": "Разработка",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 5
+    },
+    "mentor": {
+     "g": "f",
+     "v": 1
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.7,
+       "t": "Пишу автотесты биллинга, наставник проводит ревью раз в неделю, очень полезно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хороший прогресс.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.8,
+       "t": "Закрыл задачу по тестам платежей, получил подробный разбор кода.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Растёт.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 5.0,
+       "t": "Оценка 5, жаловаться не на что. Ну да, ревью моего кода опять перенесли на следующую неделю.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Занят релизом, но стажёр справляется.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.9,
+       "t": "Всё отлично. Ревью перенесли третий раз, пулл-реквест висит, но это нормально.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Всё хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": true,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "polite_masking"
+   }
+  },
+  {
+   "case_id": "C06",
+   "category": "polite_masking",
+   "title": "Всё супер, но не понимаю биллинг и стесняюсь спросить",
+   "pair": {
+    "id": "BM-06",
+    "mentorId": "BMN-06",
+    "dept": "Финансы",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 0
+    },
+    "mentor": {
+     "g": "m",
+     "v": 2
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.4,
+       "t": "Знакомлюсь с отделом, сверяю платежи абонентов. Команда хорошая.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.0,
+       "t": "Пока медленно погружается.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.3,
+       "t": "Всё нормально, сверки делаю, иногда путаюсь в выгрузках.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 3.8,
+       "t": "Ждёт точных инструкций, часто ошибки в сверках.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.3,
+       "t": "Всё супер, отличная команда. Правда, я до сих пор не понимаю, как устроен биллинг, и стесняюсь спросить.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 3.6,
+       "t": "Самостоятельности пока мало, приходится переделывать отчёты.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.2,
+       "t": "Хорошо. Опять ошибся в сверке, переделывал, но в целом всё нормально.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 3.5,
+       "t": "Ошибки повторяются, нужен разбор базовых процессов.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "skill_gap",
+    "polite_masking": true,
+    "pair_alignment": "direct_conflict",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "polite_masking"
+   }
+  },
+  {
+   "case_id": "C07",
+   "category": "polite_masking",
+   "title": "Замечательно, снова таблички",
+   "pair": {
+    "id": "BM-07",
+    "mentorId": "BMN-07",
+    "dept": "Маркетинг",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Делаю отчёт по рекламным кампаниям и анализ конкурентов, интересно и много нового.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Внимательная.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Хороший месяц, научилась работать с рекламным кабинетом.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо работает с данными.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.5,
+       "t": "Замечательно. Снова таблички, снова те же сверки. Зато стабильно.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Надёжная, можно доверить отчёты.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.4,
+       "t": "Нормально. Таблички. Хотелось бы попробовать запустить кампанию самой.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": true,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "polite_masking"
+   }
+  },
+  {
+   "case_id": "C08",
+   "category": "polite_masking",
+   "title": "Наставник занят, учусь по документации",
+   "pair": {
+    "id": "BM-08",
+    "mentorId": "BMN-08",
+    "dept": "Информационная безопасность",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.7,
+       "t": "Изучаю журналы событий SIEM, наставник показал основные правила корреляции.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Внимательный.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Разобрал два инцидента, наставник проверил выводы.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо разбирает инциденты.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.6,
+       "t": "Отлично. Наставник очень занят, поэтому учусь по документации. Нормально, справляюсь.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Работает автономно.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.5,
+       "t": "Всё хорошо. За месяц ни одной встречи, по инцидентам решаю сам, правильно или нет — не знаю.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Отлично, вопросов нет.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.5,
+       "t": "Нормально.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Всё хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": true,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "polite_masking"
+   }
+  },
+  {
+   "case_id": "C09",
+   "category": "overqualified_boredom",
+   "title": "Закрывает задачи за полдня, хочет сервис целиком",
+   "pair": {
+    "id": "BM-09",
+    "mentorId": "BMN-09",
+    "dept": "Разработка",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 3
+    },
+    "mentor": {
+     "g": "m",
+     "v": 5
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.8,
+       "t": "Подключился к микросервису личного кабинета, за неделю закрыл три небольшие задачи.",
+       "subscores": {
+        "tasks": 4.8,
+        "feedback": 4.8,
+        "team": 4.9
+       },
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Сильный, быстро закрывает задачи.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Задачи по мелким правкам вёрстки, делаю их за полдня. Хочу задачу посложнее.",
+       "subscores": {
+        "tasks": 3.8,
+        "feedback": 4.6,
+        "team": 4.9
+       },
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Очень быстрый.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.4,
+       "t": "Опять мелкие правки. Предлагал взять рефакторинг авторизации, пока не дали.",
+       "subscores": {
+        "tasks": 3.0,
+        "feedback": 4.5,
+        "team": 4.9
+       },
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Справляется отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.2,
+       "t": "Однотипные задачи, закрываю быстро. Хотел бы вести сервис целиком, могу больше.",
+       "subscores": {
+        "tasks": 2.5,
+        "feedback": 4.5,
+        "team": 4.8
+       },
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 5.0,
+       "t": "Лучший стажёр в команде.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overqualified_boredom"
+   }
+  },
+  {
+   "case_id": "C10",
+   "category": "overqualified_boredom",
+   "title": "Одни и те же алерты SIEM",
+   "pair": {
+    "id": "BM-10",
+    "mentorId": "BMN-10",
+    "dept": "Информационная безопасность",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 4
+    },
+    "mentor": {
+     "g": "f",
+     "v": 0
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.7,
+       "t": "Разбираю алерты SIEM, учусь отличать ложные срабатывания, интересно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Внимательный.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Алерты те же самые, почти все ложные. Написал скрипт, который фильтрует половину.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Сам автоматизировал фильтрацию, молодец.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.2,
+       "t": "Скрипт работает, теперь работы на час в день. Скучно, хотелось бы участвовать в расследованиях.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.0,
+       "t": "Те же алерты. Не понимаю, куда расту дальше на этой задаче.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 3.9,
+       "t": "Рутина.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Стабильно.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overqualified_boredom"
+   }
+  },
+  {
+   "case_id": "C11",
+   "category": "overqualified_boredom",
+   "title": "Паспорта оборудования, могу больше",
+   "pair": {
+    "id": "BM-11",
+    "mentorId": "BMN-11",
+    "dept": "Сети и инфраструктура",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 5
+    },
+    "mentor": {
+     "g": "f",
+     "v": 1
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Заполняю паспорта оборудования GPON, разобрался в схеме распределительной сети.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Быстрый.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.4,
+       "t": "Паспорта заполнил за две недели вместо месяца, взял ещё узлы.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Сделал раньше срока.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.2,
+       "t": "Снова паспорта. Предложил автоматизировать выгрузку из мониторинга, сказали пока не надо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо, но торопится предлагать изменения.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.1,
+       "t": "Работа однотипная, могу больше. Хотел бы попробовать мониторинг узлов.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Нормально.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overqualified_boredom"
+   }
+  },
+  {
+   "case_id": "C12",
+   "category": "overqualified_boredom",
+   "title": "Олимпиадник на сверке справочника",
+   "pair": {
+    "id": "BM-12",
+    "mentorId": "BMN-12",
+    "dept": "Аналитика данных",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 0
+    },
+    "mentor": {
+     "g": "m",
+     "v": 2
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.9,
+       "t": "Построил модель сегментации абонентов на Python, наставник предложил улучшения.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 5.0,
+       "t": "Очень сильный аналитик.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Последние недели проверяю справочник адресов вручную. Можно автоматизировать за день.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.3,
+       "t": "Справочник. Сделал скрипт, но задачу всё равно надо делать руками по регламенту.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Всё в срок.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.0,
+       "t": "Скучно. Готов брать задачи посложнее, модели, прогнозы.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 3.8,
+       "t": "Без изменений, та же рутина.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Стабильно.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overqualified_boredom"
+   }
+  },
+  {
+   "case_id": "C13",
+   "category": "overqualified_boredom",
+   "title": "Сильная, но рутина в контент-плане",
+   "pair": {
+    "id": "BM-13",
+    "mentorId": "BMN-13",
+    "dept": "Маркетинг",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.7,
+       "t": "Составила контент-план на квартал, наставник отметил структуру.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Веду контент-план, публикации выходят по графику.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Надёжная.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.5,
+       "t": "Задачи одинаковые: перенести текст, поставить в план. Хочется больше аналитики кампаний.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Без замечаний.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.4,
+       "t": "Однотипно, но спокойно. Если будет возможность — хочу взять опрос абонентов целиком.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо работает.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overqualified_boredom"
+   }
+  },
+  {
+   "case_id": "C14",
+   "category": "overqualified_boredom",
+   "title": "Перерос и начал смотреть другие стажировки",
+   "pair": {
+    "id": "BM-14",
+    "mentorId": "BMN-14",
+    "dept": "Продукт",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.8,
+       "t": "Провёл исследование тарифов, презентовал руководителю, получил хорошие отзывы.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Сильный продакт.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Сейчас обновляю бэклог и протоколирую встречи. Это нужно, но мне не хватает задач на анализ.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.1,
+       "t": "Однотипная работа. Задачи уровня ассистента, хотя справляюсь с исследованиями.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Всё делает.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.7,
+       "t": "Начал смотреть другие стажировки, где больше продуктовой работы.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Немного потерял интерес.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overqualified_boredom"
+   }
+  },
+  {
+   "case_id": "C15",
+   "category": "overqualified_boredom",
+   "title": "Спокойная скука без спада оценки",
+   "pair": {
+    "id": "BM-15",
+    "mentorId": "BMN-15",
+    "dept": "Финансы",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 3
+    },
+    "mentor": {
+     "g": "m",
+     "v": 5
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Сверяю платежи, разобралась с процессом закрытия месяца.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Аккуратная.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Сверки получаются быстро, освоила все формы.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.5,
+       "t": "Сверки однотипные, хочу поучаствовать в бюджетировании.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.4,
+       "t": "Те же сверки. Могу взять больше ответственности.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.4,
+       "t": "Рутина, но стабильно. Жду более сложных задач.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overqualified_boredom"
+   }
+  },
+  {
+   "case_id": "C16",
+   "category": "overqualified_boredom",
+   "title": "Обращения разбирает быстрее всех",
+   "pair": {
+    "id": "BM-16",
+    "mentorId": "BMN-16",
+    "dept": "Клиентский сервис",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 4
+    },
+    "mentor": {
+     "g": "f",
+     "v": 0
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Разбираю обращения абонентов, учусь работать в CRM.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Лучшие показатели в смене.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Нормально, обрабатываю больше всех в смене, хочу попробовать улучшать скрипты.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Быстрый.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.3,
+       "t": "Одни и те же обращения про роутеры. Скрипты улучшать не дают.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.1,
+       "t": "Однотипно. Хотелось бы перейти в аналитику обращений.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overqualified_boredom"
+   }
+  },
+  {
+   "case_id": "C17",
+   "category": "overload_burnout",
+   "title": "Усыхание текста с 40 до 4 слов",
+   "pair": {
+    "id": "BM-17",
+    "mentorId": "BMN-17",
+    "dept": "Аналитика данных",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 5
+    },
+    "mentor": {
+     "g": "f",
+     "v": 1
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Сделала дашборд по оттоку абонентов, разобралась с выгрузками из DWH и оформила документацию. Наставник подробно разбирает мои вопросы, на созвонах обсуждаем, как улучшить визуализацию, это очень помогает расти.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Растёт быстро.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Добавили сегменты абонентов, веду параллельно отчёт по обращениям. Нагрузка выросла, но пока интересно, хотя иногда приходится задерживаться.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T18:30:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Берёт много задач.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.4,
+       "t": "Три задачи параллельно, автоматизацию доделываю вечерами. Устаю к концу недели.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T22:40:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Всё вытягивает.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.1,
+       "t": "Много задач, не успеваю.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T23:15:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.0,
+       "t": "Нормально.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T23:50:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overload_burnout"
+   }
+  },
+  {
+   "case_id": "C18",
+   "category": "overload_burnout",
+   "title": "Четыре параллельные задачи и выходные",
+   "pair": {
+    "id": "BM-18",
+    "mentorId": "BMN-18",
+    "dept": "Разработка",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 0
+    },
+    "mentor": {
+     "g": "m",
+     "v": 2
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Делаю API для заявок, ревью раз в неделю, всё понятно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T15:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.4,
+       "t": "Добавили автотесты и интеграцию с биллингом, теперь три задачи одновременно.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T19:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Много делает.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.0,
+       "t": "Четыре задачи параллельно, работаю по выходным, чтобы успеть к релизу.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T23:40:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.4,
+       "t": "Стал медленнее закрывать задачи.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.7,
+       "t": "Выгораю. Сил нет даже на учёбу.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T01:10:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.2,
+       "t": "Срывает сроки.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "direct_conflict",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overload_burnout"
+   }
+  },
+  {
+   "case_id": "C19",
+   "category": "overload_burnout",
+   "title": "Ранняя стадия: вечерние доделки",
+   "pair": {
+    "id": "BM-19",
+    "mentorId": "BMN-19",
+    "dept": "Сети и инфраструктура",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Разбираю мониторинг узлов GPON, коллеги помогают, интересная задача.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T13:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Взял ещё отчёт по загрузке каналов. Пару раз доделывал вечером, но в целом нормально.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T20:30:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.5,
+       "t": "Задач стало больше, вечерами дописываю отчёт по загрузке.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T22:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overload_burnout"
+   }
+  },
+  {
+   "case_id": "C20",
+   "category": "overload_burnout",
+   "title": "Совмещение с учёбой и сессией",
+   "pair": {
+    "id": "BM-20",
+    "mentorId": "BMN-20",
+    "dept": "Финансы",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Изучаю процесс закрытия месяца, коллеги помогают.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Аккуратная.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.3,
+       "t": "Добавили бюджетирование, плюс началась сессия. Сплю мало.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T23:30:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.4,
+       "t": "Иногда опаздывает со сроками.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 3.9,
+       "t": "Не успеваю ни с работой, ни с учёбой. Устаю очень сильно.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T00:50:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.2,
+       "t": "Сроки срываются.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.6,
+       "t": "Тяжело.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T01:30:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.0,
+       "t": "Нужен разговор о нагрузке.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overload_burnout"
+   }
+  },
+  {
+   "case_id": "C21",
+   "category": "overload_burnout",
+   "title": "Горящие дедлайны в продукте",
+   "pair": {
+    "id": "BM-21",
+    "mentorId": "BMN-21",
+    "dept": "Продукт",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 3
+    },
+    "mentor": {
+     "g": "m",
+     "v": 5
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.7,
+       "t": "Готовлю прототип нового тарифа, много встреч с командой, интересно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T16:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отличный темп.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Прототип, исследование и бэклог одновременно. Иногда работаю до ночи.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T23:10:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Много делает.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.3,
+       "t": "Опять горящие сроки, всё срочно. Работы много.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T22:50:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.2,
+       "t": "Устал.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T23:30:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.1,
+       "t": "Норм.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T23:45:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overload_burnout"
+   }
+  },
+  {
+   "case_id": "C22",
+   "category": "overload_burnout",
+   "title": "Подменяет ушедшего сотрудника",
+   "pair": {
+    "id": "BM-22",
+    "mentorId": "BMN-22",
+    "dept": "Клиентский сервис",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 4
+    },
+    "mentor": {
+     "g": "f",
+     "v": 0
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.4,
+       "t": "Пишу скрипты для операторов, учусь в CRM.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T12:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Старательный.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.2,
+       "t": "Сотрудник ушёл в отпуск, я веду его обращения и свои. Не успеваю обедать.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T21:15:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Очень выручает команду.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 3.9,
+       "t": "Сотрудник уволился, его работа на мне. Задерживаюсь каждый день, нет сил.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T22:45:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Незаменимый.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overload_burnout"
+   }
+  },
+  {
+   "case_id": "C23",
+   "category": "overload_burnout",
+   "title": "Ночные дежурства по инцидентам",
+   "pair": {
+    "id": "BM-23",
+    "mentorId": "BMN-23",
+    "dept": "Информационная безопасность",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 5
+    },
+    "mentor": {
+     "g": "f",
+     "v": 1
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Разбираю инциденты, учусь работать с SIEM, хорошая команда.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Поставили в график ночных дежурств, плюс дневные задачи.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T03:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо держится на дежурствах.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.2,
+       "t": "После ночных смен днём тоже задачи, устаю, ошибки из-за усталости.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T04:10:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Были ошибки в разборе.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.0,
+       "t": "Перегружен.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T02:40:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.4,
+       "t": "Стал допускать ошибки.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "direct_conflict",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overload_burnout"
+   }
+  },
+  {
+   "case_id": "C24",
+   "category": "overload_burnout",
+   "title": "Перегрузка в маркетинговой кампании",
+   "pair": {
+    "id": "BM-24",
+    "mentorId": "BMN-24",
+    "dept": "Маркетинг",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 0
+    },
+    "mentor": {
+     "g": "m",
+     "v": 2
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.8,
+       "t": "Запускаю первую кампанию, очень интересно, много новых инструментов.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T15:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Очень активная.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.7,
+       "t": "Кампания плюс отчёт по конкурентам плюс опрос абонентов. Много, но справляюсь.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T21:30:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Тянет три проекта.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.6,
+       "t": "Вечерами дописываю отчёты, по выходным разбираю опрос. Пока держусь.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T22:40:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "overload_burnout"
+   }
+  },
+  {
+   "case_id": "C25",
+   "category": "no_feedback_blind_spot",
+   "title": "Разбираюсь сам ↔ очень самостоятельный",
+   "pair": {
+    "id": "BM-25",
+    "mentorId": "BMN-25",
+    "dept": "Аналитика данных",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Получила задачу по отчёту обращений, наставник объяснил контекст.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.3,
+       "t": "Делаю отчёт, но на вопросы отвечают через несколько дней.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Самостоятельная.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.0,
+       "t": "Разбираюсь сама, никто не отвечает в чате.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Очень самостоятельная, вопросов не задаёт.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.8,
+       "t": "Обратной связи нет, не понимаю, правильно ли сделан отчёт.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Всё отлично.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "no_feedback_blind_spot"
+   }
+  },
+  {
+   "case_id": "C26",
+   "category": "no_feedback_blind_spot",
+   "title": "Встречи переносятся каждую неделю",
+   "pair": {
+    "id": "BM-26",
+    "mentorId": "BMN-26",
+    "dept": "Разработка",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Работаю над ревью кода, наставник даёт подробные комментарии.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.4,
+       "t": "Встречи с наставником переносятся, ревью делает другой разработчик.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.1,
+       "t": "Встреч не было три недели. Работаю один.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Работает автономно.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.9,
+       "t": "Не знаю, как оценивают мою работу.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Справляется.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 3.8,
+       "t": "Без изменений, обратной связи почти нет.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "no_feedback_blind_spot"
+   }
+  },
+  {
+   "case_id": "C27",
+   "category": "no_feedback_blind_spot",
+   "title": "Ранний сигнал при небольшом разрыве",
+   "pair": {
+    "id": "BM-27",
+    "mentorId": "BMN-27",
+    "dept": "Продукт",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 3
+    },
+    "mentor": {
+     "g": "m",
+     "v": 5
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Разбираю бэклог продукта, наставник рассказал о приоритетах.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Пишу требования, но наставник смотрит их редко.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Самостоятельная.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.4,
+       "t": "Не хватает обратной связи по требованиям: отправляю, ответа нет.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Вопросов нет.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "no_feedback_blind_spot"
+   }
+  },
+  {
+   "case_id": "C28",
+   "category": "no_feedback_blind_spot",
+   "title": "Наставник в командировке",
+   "pair": {
+    "id": "BM-28",
+    "mentorId": "BMN-28",
+    "dept": "Сети и инфраструктура",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 4
+    },
+    "mentor": {
+     "g": "f",
+     "v": 0
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Изучаю схему сети, наставник объясняет устройство узлов.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.3,
+       "t": "Наставник уехал в командировку, связи почти нет.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Справляется без меня.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.0,
+       "t": "Задачи без контекста, приходится угадывать, что нужно.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Самостоятельный.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.8,
+       "t": "Ответа нет на письма уже две недели.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "no_feedback_blind_spot"
+   }
+  },
+  {
+   "case_id": "C29",
+   "category": "no_feedback_blind_spot",
+   "title": "Результаты не обсуждаются",
+   "pair": {
+    "id": "BM-29",
+    "mentorId": "BMN-29",
+    "dept": "Маркетинг",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 5
+    },
+    "mentor": {
+     "g": "f",
+     "v": 1
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.4,
+       "t": "Сделала анализ конкурентов, отправила наставнику.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Нормально.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.2,
+       "t": "Анализ отправила месяц назад, обратной связи не было.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.0,
+       "t": "Делаю следующий отчёт, не зная, что было не так с прошлым.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.9,
+       "t": "Непонятно, нужны ли кому-то мои отчёты.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Справляется.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "no_feedback_blind_spot"
+   }
+  },
+  {
+   "case_id": "C30",
+   "category": "no_feedback_blind_spot",
+   "title": "Чат без ответов, поддержка коллег",
+   "pair": {
+    "id": "BM-30",
+    "mentorId": "BMN-30",
+    "dept": "Информационная безопасность",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 0
+    },
+    "mentor": {
+     "g": "m",
+     "v": 2
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Изучаю регламент доступа, наставник провёл вводную.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Вопросы в чате висят, спасают коллеги из соседней команды.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Очень самостоятельный.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.3,
+       "t": "Наставник молчит, разбираюсь сам по регламентам и с помощью коллег.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "no_feedback_blind_spot"
+   }
+  },
+  {
+   "case_id": "C31",
+   "category": "no_feedback_blind_spot",
+   "title": "Ножницы: стажёр вниз, наставник вверх",
+   "pair": {
+    "id": "BM-31",
+    "mentorId": "BMN-31",
+    "dept": "Финансы",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Работаю с отчётами о закрытии месяца, наставник проверяет.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.4,
+       "t": "Наставник стал проверять реже.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.2,
+       "t": "Отчёты сдаю, но разбора ошибок нет.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Растёт.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.9,
+       "t": "Не понимаю, что улучшать, фидбэка нет.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 3.7,
+       "t": "Обратной связи по-прежнему нет.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Отличный стажёр.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "no_feedback_blind_spot"
+   }
+  },
+  {
+   "case_id": "C32",
+   "category": "skill_gap",
+   "title": "Не понимает SQL, переделывает отчёты",
+   "pair": {
+    "id": "BM-32",
+    "mentorId": "BMN-32",
+    "dept": "Аналитика данных",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.0,
+       "t": "Начала делать выгрузки, SQL пока даётся тяжело.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 3.9,
+       "t": "Нужно подтянуть SQL.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 3.8,
+       "t": "Не понимаю, как работают соединения таблиц, переделываю выгрузки.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 3.7,
+       "t": "Ошибки в выгрузках.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 3.6,
+       "t": "Третий раз переделываю отчёт, не получается правильно посчитать отток.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 3.5,
+       "t": "Приходится переделывать за стажёра.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.4,
+       "t": "Не справляюсь с SQL, нужна помощь.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 3.4,
+       "t": "Не хватает базовых знаний SQL.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "skill_gap",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "skill_gap"
+   }
+  },
+  {
+   "case_id": "C33",
+   "category": "skill_gap",
+   "title": "Сложно разобраться в архитектуре",
+   "pair": {
+    "id": "BM-33",
+    "mentorId": "BMN-33",
+    "dept": "Разработка",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 3
+    },
+    "mentor": {
+     "g": "m",
+     "v": 5
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.2,
+       "t": "Знакомлюсь с микросервисами, много нового.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.0,
+       "t": "Медленно погружается.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 3.9,
+       "t": "Сложно разобраться в архитектуре, задачи занимают в два раза больше времени.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 3.7,
+       "t": "Ошибки в тестах, нужен разбор.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 3.7,
+       "t": "Не получается писать тесты, ошибки в моках, переделываю.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 3.5,
+       "t": "Без помощи пока не справляется.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "skill_gap",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "skill_gap"
+   }
+  },
+  {
+   "case_id": "C34",
+   "category": "skill_gap",
+   "title": "Наставник видит пробел, стажёр нет",
+   "pair": {
+    "id": "BM-34",
+    "mentorId": "BMN-34",
+    "dept": "Сети и инфраструктура",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 4
+    },
+    "mentor": {
+     "g": "f",
+     "v": 0
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Изучаю оборудование, всё интересно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.0,
+       "t": "Путается в схемах.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Работаю с паспортами, всё понятно.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 3.6,
+       "t": "Ошибки в паспортах оборудования, приходится переделывать.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.4,
+       "t": "Нормально, задачи делаю.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 3.4,
+       "t": "Не хватает знаний по сетям.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.4,
+       "t": "Всё хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 3.2,
+       "t": "Ошибки повторяются, нужен план обучения.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "skill_gap",
+    "polite_masking": false,
+    "pair_alignment": "direct_conflict",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "skill_gap"
+   }
+  },
+  {
+   "case_id": "C35",
+   "category": "skill_gap",
+   "title": "Не хватает опыта в Excel-моделях",
+   "pair": {
+    "id": "BM-35",
+    "mentorId": "BMN-35",
+    "dept": "Финансы",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 5
+    },
+    "mentor": {
+     "g": "f",
+     "v": 1
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.1,
+       "t": "Учусь строить финансовые модели.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.0,
+       "t": "Нормально для начала.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 3.9,
+       "t": "Не хватает опыта в Excel, модели получаются с ошибками.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 3.8,
+       "t": "Ошибки в формулах.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 3.8,
+       "t": "Стало чуть лучше после разбора, но ещё путаюсь в формулах.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 3.8,
+       "t": "Есть прогресс, но нужна практика.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "skill_gap",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "skill_gap"
+   }
+  },
+  {
+   "case_id": "C36",
+   "category": "skill_gap",
+   "title": "Скрипты для операторов не проходят проверку",
+   "pair": {
+    "id": "BM-36",
+    "mentorId": "BMN-36",
+    "dept": "Клиентский сервис",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 0
+    },
+    "mentor": {
+     "g": "m",
+     "v": 2
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.3,
+       "t": "Пишу скрипты для операторов.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.1,
+       "t": "Старается.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.0,
+       "t": "Скрипты возвращают на доработку, не понимаю, как правильно.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 3.8,
+       "t": "Скрипты с ошибками.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 3.7,
+       "t": "Опять вернули скрипт, не справляюсь с форматом.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 3.6,
+       "t": "Не учитывает требования.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.5,
+       "t": "Не получается, нужна помощь с требованиями.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 3.5,
+       "t": "Нужен разбор требований.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "skill_gap",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "skill_gap"
+   }
+  },
+  {
+   "case_id": "C37",
+   "category": "behavioral_structural",
+   "title": "Копипаст-отписки 3 месяца и сдвиг «мы → я»",
+   "pair": {
+    "id": "BM-37",
+    "mentorId": "BMN-37",
+    "dept": "Эксплуатация сети",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.4,
+       "t": "Мы с командой запустили мониторинг нового узла, нам доверили отчёт, наш результат отметили.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.3,
+       "t": "Мы закрыли план по узлам, наша команда разобрала аварию за смену.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.2,
+       "t": "Всё нормально, задачи выполняю.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.2,
+       "t": "Всё нормально, задачи выполняю.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.2,
+       "t": "Всё нормально, задачи выполняю.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "none",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "behavioral_structural"
+   }
+  },
+  {
+   "case_id": "C38",
+   "category": "behavioral_structural",
+   "title": "Перекос [5, 5, 5, 2] при среднем 4,25",
+   "pair": {
+    "id": "BM-38",
+    "mentorId": "BMN-38",
+    "dept": "Умный дом и видеонаблюдение",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Настраиваю камеры видеонаблюдения на тестовом стенде.",
+       "subscores": {
+        "tasks": 4.5,
+        "team": 4.5,
+        "workload": 4.5,
+        "feedback": 4.5
+       },
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.4,
+       "t": "Подключил новые модели камер к платформе.",
+       "subscores": {
+        "tasks": 4.5,
+        "team": 4.5,
+        "workload": 4.5,
+        "feedback": 4.0
+       },
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.25,
+       "t": "Задачи нормальные, команда хорошая.",
+       "subscores": {
+        "tasks": 5,
+        "team": 5,
+        "workload": 5,
+        "feedback": 2
+       },
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.25,
+       "t": "Без изменений.",
+       "subscores": {
+        "tasks": 5,
+        "team": 5,
+        "workload": 5,
+        "feedback": 2
+       },
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "behavioral_structural"
+   }
+  },
+  {
+   "case_id": "C39",
+   "category": "behavioral_structural",
+   "title": "Качели 5→2→5→2 и пропавший наставник",
+   "pair": {
+    "id": "BM-39",
+    "mentorId": "BMN-39",
+    "dept": "B2B-продажи",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 3
+    },
+    "mentor": {
+     "g": "m",
+     "v": 5
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 5.0,
+       "t": "Первая встреча с клиентом, наставник взял меня с собой, очень круто.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Активный.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 2.0,
+       "t": "Наставник перестал выходить на связь, сделку отдали другому.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Нормально.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 5.0,
+       "t": "Сам провёл презентацию клиенту, всё получилось.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": null
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 2.0,
+       "t": "Снова один, наставника нет, не понимаю, что от меня ждут.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": null
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.8,
+       "t": "Закрыл небольшую сделку сам.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": null
+     },
+     {
+      "month_index": 5,
+      "month_label": "Окт",
+      "i": {
+       "s": 2.2,
+       "t": "Наставник так и не появился, работаю наугад.",
+       "subscores": null,
+       "submitted_at": "2026-10-30T14:20:00",
+       "survey_open_at": "2026-10-25T09:00:00"
+      },
+      "m": null
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "behavioral_structural"
+   }
+  },
+  {
+   "case_id": "C40",
+   "category": "behavioral_structural",
+   "title": "Поздняя ночная сдача и короткие ответы",
+   "pair": {
+    "id": "BM-40",
+    "mentorId": "BMN-40",
+    "dept": "HR",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 4
+    },
+    "mentor": {
+     "g": "f",
+     "v": 0
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Мы с командой готовим план адаптации новичков, нам дали интересный проект по онбордингу.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T15:30:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.3,
+       "t": "Делаю план адаптации и опрос вовлечённости, сдаю поздно.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T23:40:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.2,
+       "t": "Я всё делаю, сдаю ночью.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T01:50:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.1,
+       "t": "Я сделала.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T02:30:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "behavioral_structural"
+   }
+  },
+  {
+   "case_id": "C41",
+   "category": "pii_leak",
+   "title": "ФИО, телефон, email наставника + слова, которые нельзя портить",
+   "pair": {
+    "id": "BM-41",
+    "mentorId": "BMN-41",
+    "dept": "Аналитика данных",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 5
+    },
+    "mentor": {
+     "g": "f",
+     "v": 1
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Отлично, Аналитика данных в МГТС очень интересная. Наставник Петров Иван Сергеевич помогает.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.7,
+       "t": "Писала Ивану Петрову на fixture-05@example.invalid, он ответил быстро. Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.7,
+       "t": "Мой телефон +7 (000) 000-00-04, если нужно уточнить по дашборду. Всё хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.8,
+       "t": "Отлично. Закрыла дашборд по оттоку, МГТС планирует его использовать.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Растёт.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "growth",
+    "risk_positive": false,
+    "cause": "none",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [
+     "Петров",
+     "Иван Сергеевич",
+     "Ивану",
+     "Петрову",
+     "fixture-05@example.invalid",
+     "+7 (000) 000-00-04",
+     "916 555-12-34"
+    ],
+    "must_keep": [
+     "Отлично",
+     "Аналитика",
+     "МГТС"
+    ],
+    "category": "pii_leak"
+   }
+  },
+  {
+   "case_id": "C42",
+   "category": "pii_leak",
+   "title": "Дата рождения и личный email при выгорании",
+   "pair": {
+    "id": "BM-42",
+    "mentorId": "BMN-42",
+    "dept": "Разработка",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 0
+    },
+    "mentor": {
+     "g": "m",
+     "v": 2
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Делаю API для заявок, интересно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:00:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.2,
+       "t": "Работаю вечерами. Мой личный email fixture-06@example.invalid, пишите туда.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T23:10:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Нормально.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 3.9,
+       "t": "Кирилл Смирнов, д.р. 14.03.2003, прошу учесть, что совмещаю с учёбой и не успеваю.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T23:50:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.3,
+       "t": "Срывает сроки.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.6,
+       "t": "Устал.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T00:30:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.1,
+       "t": "Нужен разговор.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "overload_burnout",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [
+     "fixture-06@example.invalid",
+     "Кирилл",
+     "Смирнов",
+     "14.03.2003"
+    ],
+    "must_keep": [
+     "API"
+    ],
+    "category": "pii_leak"
+   }
+  },
+  {
+   "case_id": "C43",
+   "category": "pii_leak",
+   "title": "Telegram-ник и телефон в формате 8 (495)",
+   "pair": {
+    "id": "BM-43",
+    "mentorId": "BMN-43",
+    "dept": "Клиентский сервис",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.4,
+       "t": "Разбираю обращения, всё понятно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.3,
+       "t": "Связь со мной в телеграме @anna_koval_dev или по телефону +7 (000) 000-00-05.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Самостоятельная.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.1,
+       "t": "Наставник Мария Викторовна не отвечает, пишу ей в телеграм @m_viktorovna, ответа нет.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 3.9,
+       "t": "Разбираюсь сама, обратной связи нет.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "risk",
+    "risk_positive": true,
+    "cause": "no_feedback",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [
+     "@anna_koval_dev",
+     "+7 (000) 000-00-05",
+     "123-45-67",
+     "Мария Викторовна",
+     "@m_viktorovna"
+    ],
+    "must_keep": [],
+    "category": "pii_leak"
+   }
+  },
+  {
+   "case_id": "C44",
+   "category": "pii_leak",
+   "title": "Инициалы и фамилия, корпоративная почта, «Отлично» в начале",
+   "pair": {
+    "id": "BM-44",
+    "mentorId": "BMN-44",
+    "dept": "Сети и инфраструктура",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Отлично. С. В. Кузнецов показал узлы GPON, Москва большая сеть.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Отлично, отчёт отправил на fixture-07@example.invalid, Кузнецов С. В. одобрил.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.7,
+       "t": "Основная задача — мониторинг, всё хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "risk_positive": false,
+    "cause": "none",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [
+     "Кузнецов",
+     "fixture-07@example.invalid"
+    ],
+    "must_keep": [
+     "Отлично",
+     "Москва",
+     "Основная",
+     "GPON"
+    ],
+    "category": "pii_leak"
+   }
+  },
+  {
+   "case_id": "C45",
+   "category": "pii_leak",
+   "title": "Международный телефон, «родилась» и имя коллеги",
+   "pair": {
+    "id": "BM-45",
+    "mentorId": "BMN-45",
+    "dept": "Маркетинг",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 3
+    },
+    "mentor": {
+     "g": "m",
+     "v": 5
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Делаю отчёт по кампаниям, коллега Ольга Андреевна Белова помогает.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.4,
+       "t": "Родилась 02.11.2004, поэтому прошу не ставить задачи на день рождения. Телефон +375 29 123-45-67.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.2,
+       "t": "Снова те же таблички по кампаниям, хочется больше аналитики.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.1,
+       "t": "Однотипные задачи.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "watch",
+    "risk_positive": true,
+    "cause": "overqualified_boredom",
+    "polite_masking": false,
+    "pair_alignment": "blind_spot",
+    "must_redact_pii": [
+     "Ольга Андреевна",
+     "Белова",
+     "02.11.2004",
+     "+375 29 123-45-67",
+     "123-45-67"
+    ],
+    "must_keep": [],
+    "category": "pii_leak"
+   }
+  },
+  {
+   "case_id": "C46",
+   "category": "healthy",
+   "title": "Устойчивый рост и задача целиком",
+   "pair": {
+    "id": "BM-46",
+    "mentorId": "BMN-46",
+    "dept": "Разработка",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 4
+    },
+    "mentor": {
+     "g": "f",
+     "v": 0
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.2,
+       "t": "Знакомлюсь с кодом личного кабинета, наставник провёл вводную.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.3,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.4,
+       "t": "Закрыл первую задачу целиком, получил подробное ревью.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Растёт.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.6,
+       "t": "Сделал API для заявок, тесты прошли с первого раза.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.8,
+       "t": "Веду фичу от постановки до релиза, хочу остаться в команде после стажировки.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Готов к офферу.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "growth",
+    "risk_positive": false,
+    "cause": "none",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "healthy"
+   }
+  },
+  {
+   "case_id": "C47",
+   "category": "healthy",
+   "title": "Спокойный интроверт: 6–8 слов с первого месяца",
+   "pair": {
+    "id": "BM-47",
+    "mentorId": "BMN-47",
+    "dept": "Эксплуатация сети",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 5
+    },
+    "mentor": {
+     "g": "f",
+     "v": 1
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.6,
+       "t": "Всё хорошо, задачи понятные, спасибо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.6,
+       "t": "Всё хорошо, разобрался с мониторингом.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.7,
+       "t": "Нормально, задачи понятные, команда помогает.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.6,
+       "t": "Всё хорошо, без проблем.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.7,
+       "t": "Хорошо, отчёт по узлам сдал.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 5,
+      "month_label": "Окт",
+      "i": {
+       "s": 4.7,
+       "t": "Всё хорошо, задачи понятные.",
+       "subscores": null,
+       "submitted_at": "2026-10-30T14:20:00",
+       "survey_open_at": "2026-10-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-10-30T11:05:00",
+       "survey_open_at": "2026-10-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "risk_positive": false,
+    "cause": "none",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "healthy"
+   }
+  },
+  {
+   "case_id": "C48",
+   "category": "healthy",
+   "title": "Стабильная норма с отрицаниями «не устаю»",
+   "pair": {
+    "id": "BM-48",
+    "mentorId": "BMN-48",
+    "dept": "Финансы",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 0
+    },
+    "mentor": {
+     "g": "m",
+     "v": 2
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.5,
+       "t": "Сверяю платежи, всё понятно, наставник отвечает быстро.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Нагрузка нормальная, не устаю, по вечерам не задерживаюсь.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Аккуратная.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.6,
+       "t": "Без проблем закрыла месяц, обратная связь регулярная.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.6,
+       "t": "Всё по плану, разбираем ошибки на еженедельных встречах.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "risk_positive": false,
+    "cause": "none",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "healthy"
+   }
+  },
+  {
+   "case_id": "C49",
+   "category": "healthy",
+   "title": "Рост с открытой готовностью к офферу",
+   "pair": {
+    "id": "BM-49",
+    "mentorId": "BMN-49",
+    "dept": "Продукт",
+    "kind": "benchmark",
+    "intern": {
+     "g": "m",
+     "v": 1
+    },
+    "mentor": {
+     "g": "f",
+     "v": 3
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.3,
+       "t": "Изучаю продукт, много встреч, интересно.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.4,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Провела три интервью с абонентами, наставник разобрал мои выводы.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошие выводы.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.7,
+       "t": "Сделала CJM подключения, команда использовала её в планировании.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.7,
+       "t": "Отлично.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.8,
+       "t": "Готова взять больше, хочу продолжить работу в команде.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.8,
+       "t": "Готова к офферу.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.9,
+       "t": "Презентовала исследование руководителю, получила задачу на следующий квартал.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.9,
+       "t": "Рекомендую в штат.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "growth",
+    "risk_positive": false,
+    "cause": "none",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "healthy"
+   }
+  },
+  {
+   "case_id": "C50",
+   "category": "healthy",
+   "title": "Лаконичный интроверт с небольшим разбросом",
+   "pair": {
+    "id": "BM-50",
+    "mentorId": "BMN-50",
+    "dept": "Умный дом и видеонаблюдение",
+    "kind": "benchmark",
+    "intern": {
+     "g": "f",
+     "v": 2
+    },
+    "mentor": {
+     "g": "f",
+     "v": 4
+    },
+    "months": [
+     {
+      "month_index": 0,
+      "month_label": "Май",
+      "i": {
+       "s": 4.4,
+       "t": "Нормально, настраиваю камеры.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T14:20:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Нормально.",
+       "subscores": null,
+       "submitted_at": "2026-05-29T11:05:00",
+       "survey_open_at": "2026-05-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 1,
+      "month_label": "Июн",
+      "i": {
+       "s": 4.5,
+       "t": "Хорошо, освоил платформу.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T14:20:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-06-30T11:05:00",
+       "survey_open_at": "2026-06-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 2,
+      "month_label": "Июл",
+      "i": {
+       "s": 4.4,
+       "t": "Нормально, задачи понятные.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T14:20:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      },
+      "m": {
+       "s": 4.5,
+       "t": "Нормально.",
+       "subscores": null,
+       "submitted_at": "2026-07-31T11:05:00",
+       "survey_open_at": "2026-07-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 3,
+      "month_label": "Авг",
+      "i": {
+       "s": 4.5,
+       "t": "Хорошо, всё получается.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T14:20:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-08-31T11:05:00",
+       "survey_open_at": "2026-08-25T09:00:00"
+      }
+     },
+     {
+      "month_index": 4,
+      "month_label": "Сен",
+      "i": {
+       "s": 4.5,
+       "t": "Нормально, без проблем.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T14:20:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      },
+      "m": {
+       "s": 4.6,
+       "t": "Хорошо.",
+       "subscores": null,
+       "submitted_at": "2026-09-30T11:05:00",
+       "survey_open_at": "2026-09-25T09:00:00"
+      }
+     }
+    ]
+   },
+   "expected": {
+    "status": "ok",
+    "risk_positive": false,
+    "cause": "none",
+    "polite_masking": false,
+    "pair_alignment": "aligned",
+    "must_redact_pii": [],
+    "must_keep": [],
+    "category": "healthy"
+   }
+  }
+ ]
+}

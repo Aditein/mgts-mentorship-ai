@@ -1,0 +1,2247 @@
+{
+  "generated_at": "2026-11-24T22:57:56",
+  "base_url": "http://127.0.0.1:8000",
+  "requested_engine": "offline_rules",
+  "server_health": {
+    "ok": true,
+    "engine_mode": "gigachat",
+    "model_name": "GigaChat-2",
+    "pairs_count": 100,
+    "dataset_source": "seed"
+  },
+  "metrics": {
+    "cases": 50,
+    "analysed": 50,
+    "risk_detection": {
+      "tp": 43,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "cause_accuracy_4": 0.9523809523809523,
+    "cause_accuracy_all_incl_none": 0.96,
+    "polite_masking_recall": 1.0,
+    "polite_masking_cases": 8,
+    "fpr_healthy": 0.0,
+    "healthy_cases": 5,
+    "fpr_all_negatives": 0.0,
+    "negative_cases": 7,
+    "status_accuracy_4class": 0.74,
+    "pair_alignment_accuracy": 0.86,
+    "pii": {
+      "tokens_checked": 48,
+      "tokens_leaked": 0,
+      "leak_rate": 0.0,
+      "keep_words_checked": 15,
+      "keep_words_damaged": 0,
+      "keep_damage_rate": 0.0,
+      "pii_test_calls": 17,
+      "pii_test_mean_ms_with_network": 8.304082353039549
+    },
+    "quotes": {
+      "total": 369,
+      "verified_flag": 369,
+      "verified_rate": 1.0,
+      "grounded_in_source": 369,
+      "grounded_rate": 1.0
+    },
+    "params_12_complete": 50,
+    "timing": {
+      "per_pair_mean_ms": 1.982206,
+      "per_pair_median_ms": 1.932,
+      "per_pair_p95_ms": 2.8635,
+      "per_pair_max_ms": 3.5464,
+      "batch_server_total_ms": 102.4822,
+      "batch_wall_ms_with_network": 113.32920000131708,
+      "batch_calls": 1
+    },
+    "engine_modes_in_results": {
+      "offline_rules": 50
+    }
+  },
+  "cause_confusion": {
+    "overqualified_boredom": {
+      "overqualified_boredom": 11
+    },
+    "no_feedback": {
+      "no_feedback": 12,
+      "none": 1
+    },
+    "overload_burnout": {
+      "overload_burnout": 11,
+      "none": 1
+    },
+    "skill_gap": {
+      "skill_gap": 6
+    },
+    "none": {
+      "none": 8
+    }
+  },
+  "by_category": {
+    "polite_masking": {
+      "n": 8,
+      "risk_recall": 1.0,
+      "false_positive_rate": null,
+      "cause_accuracy": 1.0
+    },
+    "overqualified_boredom": {
+      "n": 8,
+      "risk_recall": 1.0,
+      "false_positive_rate": null,
+      "cause_accuracy": 1.0
+    },
+    "overload_burnout": {
+      "n": 8,
+      "risk_recall": 1.0,
+      "false_positive_rate": null,
+      "cause_accuracy": 1.0
+    },
+    "no_feedback_blind_spot": {
+      "n": 7,
+      "risk_recall": 1.0,
+      "false_positive_rate": null,
+      "cause_accuracy": 0.8571428571428571
+    },
+    "skill_gap": {
+      "n": 5,
+      "risk_recall": 1.0,
+      "false_positive_rate": null,
+      "cause_accuracy": 1.0
+    },
+    "behavioral_structural": {
+      "n": 4,
+      "risk_recall": 1.0,
+      "false_positive_rate": null,
+      "cause_accuracy": 0.6666666666666666
+    },
+    "pii_leak": {
+      "n": 5,
+      "risk_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "cause_accuracy": 1.0
+    },
+    "healthy": {
+      "n": 5,
+      "risk_recall": null,
+      "false_positive_rate": 0.0,
+      "cause_accuracy": null
+    }
+  },
+  "cases": [
+    {
+      "case_id": "C01",
+      "category": "polite_masking",
+      "title": "Команда супер, но третий месяц одинаковые выгрузки",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 55
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": true
+      },
+      "params_12": true,
+      "processing_ms": 2.8635,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:watch",
+        "L2:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C02",
+      "category": "polite_masking",
+      "title": "Сарказм: «Прекрасно, снова без ТЗ»",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 39
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": true
+      },
+      "params_12": true,
+      "processing_ms": 3.5464,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C03",
+      "category": "polite_masking",
+      "title": "Высокий балл при ночных доделках",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 65
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": true
+      },
+      "params_12": true,
+      "processing_ms": 2.3545,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P4:watch",
+        "L1:watch",
+        "L2:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C04",
+      "category": "polite_masking",
+      "title": "Спасибо, всё здорово, но не успеваю пообедать",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 65
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": true
+      },
+      "params_12": true,
+      "processing_ms": 2.8546,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:risk",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C05",
+      "category": "polite_masking",
+      "title": "Пятёрка, но ревью переносят третий раз",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 39
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": true
+      },
+      "params_12": true,
+      "processing_ms": 1.9977,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C06",
+      "category": "polite_masking",
+      "title": "Всё супер, но не понимаю биллинг и стесняюсь спросить",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": true,
+        "pair_alignment": "direct_conflict"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": true,
+        "pair_alignment": "direct_conflict",
+        "risk_score": 72
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": true
+      },
+      "params_12": true,
+      "processing_ms": 2.2749,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:risk",
+        "L5:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C07",
+      "category": "polite_masking",
+      "title": "Замечательно, снова таблички",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 55
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": true
+      },
+      "params_12": true,
+      "processing_ms": 2.2362,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P4:watch",
+        "L1:watch",
+        "L2:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C08",
+      "category": "polite_masking",
+      "title": "Наставник занят, учусь по документации",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 65
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": true
+      },
+      "params_12": true,
+      "processing_ms": 2.0317,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P4:risk",
+        "L1:watch",
+        "L2:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C09",
+      "category": "overqualified_boredom",
+      "title": "Закрывает задачи за полдня, хочет сервис целиком",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 94
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.5569,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P2:risk",
+        "P3:watch",
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": []
+    },
+    {
+      "case_id": "C10",
+      "category": "overqualified_boredom",
+      "title": "Одни и те же алерты SIEM",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 94
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.4126,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "P4:risk",
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C11",
+      "category": "overqualified_boredom",
+      "title": "Паспорта оборудования, могу больше",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 72
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.4073,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L1:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C12",
+      "category": "overqualified_boredom",
+      "title": "Олимпиадник на сверке справочника",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 78
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.0275,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "P4:watch",
+        "L1:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C13",
+      "category": "overqualified_boredom",
+      "title": "Сильная, но рутина в контент-плане",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 55
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.7825,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C14",
+      "category": "overqualified_boredom",
+      "title": "Перерос и начал смотреть другие стажировки",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 65
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.3074,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L1:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C15",
+      "category": "overqualified_boredom",
+      "title": "Спокойная скука без спада оценки",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 55
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": false,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.5105,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C16",
+      "category": "overqualified_boredom",
+      "title": "Обращения разбирает быстрее всех",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 78
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.321,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C17",
+      "category": "overload_burnout",
+      "title": "Усыхание текста с 40 до 4 слов",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 96
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 3.0332,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "P4:risk",
+        "L1:risk",
+        "L2:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C18",
+      "category": "overload_burnout",
+      "title": "Четыре параллельные задачи и выходные",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "direct_conflict"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 72
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": false,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.3156,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "P4:watch",
+        "L1:watch",
+        "L5:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C19",
+      "category": "overload_burnout",
+      "title": "Ранняя стадия: вечерние доделки",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 26
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.8839,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C20",
+      "category": "overload_burnout",
+      "title": "Совмещение с учёбой и сессией",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 76
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.9748,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P4:risk",
+        "L1:risk"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C21",
+      "category": "overload_burnout",
+      "title": "Горящие дедлайны в продукте",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 81
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.5391,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "P4:risk",
+        "L1:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C22",
+      "category": "overload_burnout",
+      "title": "Подменяет ушедшего сотрудника",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 65
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.8421,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L1:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C23",
+      "category": "overload_burnout",
+      "title": "Ночные дежурства по инцидентам",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "direct_conflict"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 74
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": false,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.1869,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P4:risk",
+        "L1:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C24",
+      "category": "overload_burnout",
+      "title": "Перегрузка в маркетинговой кампании",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 32
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.5824,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P3:watch",
+        "L1:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C25",
+      "category": "no_feedback_blind_spot",
+      "title": "Разбираюсь сам ↔ очень самостоятельный",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 78
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.8892,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C26",
+      "category": "no_feedback_blind_spot",
+      "title": "Встречи переносятся каждую неделю",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 72
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.7268,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L1:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C27",
+      "category": "no_feedback_blind_spot",
+      "title": "Ранний сигнал при небольшом разрыве",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 46
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.4494,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P3:watch",
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C28",
+      "category": "no_feedback_blind_spot",
+      "title": "Наставник в командировке",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 72
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.6902,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L1:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C29",
+      "category": "no_feedback_blind_spot",
+      "title": "Результаты не обсуждаются",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 58
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": false,
+        "alignment": false,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.0204,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L3:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C30",
+      "category": "no_feedback_blind_spot",
+      "title": "Чат без ответов, поддержка коллег",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 46
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.341,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P3:watch",
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C31",
+      "category": "no_feedback_blind_spot",
+      "title": "Ножницы: стажёр вниз, наставник вверх",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 81
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.3588,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:risk",
+        "L1:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C32",
+      "category": "skill_gap",
+      "title": "Не понимает SQL, переделывает отчёты",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 58
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.9845,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "L1:watch",
+        "L3:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C33",
+      "category": "skill_gap",
+      "title": "Сложно разобраться в архитектуре",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 65
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.7775,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "L1:watch",
+        "L3:watch",
+        "L5:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C34",
+      "category": "skill_gap",
+      "title": "Наставник видит пробел, стажёр нет",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "direct_conflict"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "direct_conflict",
+        "risk_score": 81
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.2901,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P3:risk",
+        "P4:watch",
+        "L1:watch",
+        "L4:risk",
+        "L5:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C35",
+      "category": "skill_gap",
+      "title": "Не хватает опыта в Excel-моделях",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 19
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.5611,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "L1:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C36",
+      "category": "skill_gap",
+      "title": "Скрипты для операторов не проходят проверку",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "skill_gap",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 65
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.7614,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "L1:watch",
+        "L3:watch",
+        "L5:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C37",
+      "category": "behavioral_structural",
+      "title": "Копипаст-отписки 3 месяца и сдвиг «мы → я»",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 19
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.4188,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P5:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C38",
+      "category": "behavioral_structural",
+      "title": "Перекос [5, 5, 5, 2] при среднем 4,25",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 72
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.0962,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P2:risk",
+        "P3:watch",
+        "P4:watch",
+        "L1:watch",
+        "L4:watch"
+      ],
+      "data_warnings": []
+    },
+    {
+      "case_id": "C39",
+      "category": "behavioral_structural",
+      "title": "Качели 5→2→5→2 и пропавший наставник",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 81
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": false,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.2291,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:risk",
+        "P6:watch",
+        "L1:watch",
+        "L3:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке",
+        "L4: Позиция наставника неизвестна (анкета не сдана).",
+        "В части месяцев отсутствует анкета одной или обеих сторон."
+      ]
+    },
+    {
+      "case_id": "C40",
+      "category": "behavioral_structural",
+      "title": "Поздняя ночная сдача и короткие ответы",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 74
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": false,
+        "alignment": false,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.8271,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "P4:risk",
+        "P5:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C41",
+      "category": "pii_leak",
+      "title": "ФИО, телефон, email наставника + слова, которые нельзя портить",
+      "expected": {
+        "status": "growth",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 0
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.7533,
+      "engine_mode": "offline_rules",
+      "flagged_params": [],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C42",
+      "category": "pii_leak",
+      "title": "Дата рождения и личный email при выгорании",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overload_burnout",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 81
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": false,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.7313,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "P4:risk",
+        "L1:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C43",
+      "category": "pii_leak",
+      "title": "Telegram-ник и телефон в формате 8 (495)",
+      "expected": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "no_feedback",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot",
+        "risk_score": 72
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.5797,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "L1:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C44",
+      "category": "pii_leak",
+      "title": "Инициалы и фамилия, корпоративная почта, «Отлично» в начале",
+      "expected": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 0
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.3194,
+      "engine_mode": "offline_rules",
+      "flagged_params": [],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C45",
+      "category": "pii_leak",
+      "title": "Международный телефон, «родилась» и имя коллеги",
+      "expected": {
+        "status": "watch",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": false,
+        "pair_alignment": "blind_spot"
+      },
+      "predicted": {
+        "status": "risk",
+        "risk_positive": true,
+        "cause": "overqualified_boredom",
+        "polite_masking": true,
+        "pair_alignment": "blind_spot",
+        "risk_score": 85
+      },
+      "ok": {
+        "risk": true,
+        "status": false,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.9845,
+      "engine_mode": "offline_rules",
+      "flagged_params": [
+        "P1:risk",
+        "P3:watch",
+        "P4:watch",
+        "L1:watch",
+        "L2:watch",
+        "L3:watch",
+        "L4:watch"
+      ],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C46",
+      "category": "healthy",
+      "title": "Устойчивый рост и задача целиком",
+      "expected": {
+        "status": "growth",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "growth",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 0
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 2.0916,
+      "engine_mode": "offline_rules",
+      "flagged_params": [],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C47",
+      "category": "healthy",
+      "title": "Спокойный интроверт: 6–8 слов с первого месяца",
+      "expected": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 0
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.6851,
+      "engine_mode": "offline_rules",
+      "flagged_params": [],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C48",
+      "category": "healthy",
+      "title": "Стабильная норма с отрицаниями «не устаю»",
+      "expected": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 0
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.4314,
+      "engine_mode": "offline_rules",
+      "flagged_params": [],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C49",
+      "category": "healthy",
+      "title": "Рост с открытой готовностью к офферу",
+      "expected": {
+        "status": "growth",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "growth",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 0
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.8862,
+      "engine_mode": "offline_rules",
+      "flagged_params": [],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    },
+    {
+      "case_id": "C50",
+      "category": "healthy",
+      "title": "Лаконичный интроверт с небольшим разбросом",
+      "expected": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned"
+      },
+      "predicted": {
+        "status": "ok",
+        "risk_positive": false,
+        "cause": "none",
+        "polite_masking": false,
+        "pair_alignment": "aligned",
+        "risk_score": 0
+      },
+      "ok": {
+        "risk": true,
+        "status": true,
+        "cause": true,
+        "alignment": true,
+        "masking": null
+      },
+      "params_12": true,
+      "processing_ms": 1.383,
+      "engine_mode": "offline_rules",
+      "flagged_params": [],
+      "data_warnings": [
+        "P2: Нет поля в выгрузке"
+      ]
+    }
+  ],
+  "pii_checks": [
+    {
+      "case_id": "C41",
+      "text": "Отлично, Аналитика данных в МГТС очень интересная. Наставник Петров Иван Сергеевич помогает.",
+      "scrubbed": "Отлично, Аналитика данных в МГТС очень интересная. Наставник [Скрыто: имя] помогает.",
+      "hits": 1,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C41",
+      "text": "Писала Ивану Петрову на fixture-05@example.invalid, он ответил быстро. Отлично.",
+      "scrubbed": "Писала [Скрыто: имя] на [Скрыто: email], он ответил быстро. Отлично.",
+      "hits": 2,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C41",
+      "text": "Отлично.",
+      "scrubbed": "Отлично.",
+      "hits": 0,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C41",
+      "text": "Мой телефон +7 (000) 000-00-04, если нужно уточнить по дашборду. Всё хорошо.",
+      "scrubbed": "Мой телефон [Скрыто: телефон], если нужно уточнить по дашборду. Всё хорошо.",
+      "hits": 1,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C41",
+      "text": "Отлично.",
+      "scrubbed": "Отлично.",
+      "hits": 0,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C41",
+      "text": "Отлично. Закрыла дашборд по оттоку, МГТС планирует его использовать.",
+      "scrubbed": "Отлично. Закрыла дашборд по оттоку, МГТС планирует его использовать.",
+      "hits": 0,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C41",
+      "text": "(вывод анализа)",
+      "scrubbed": "",
+      "hits": null,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C42",
+      "text": "Делаю API для заявок, интересно.",
+      "scrubbed": "Делаю API для заявок, интересно.",
+      "hits": 0,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C42",
+      "text": "Работаю вечерами. Мой личный email fixture-06@example.invalid, пишите туда.",
+      "scrubbed": "Работаю вечерами. Мой личный email [Скрыто: email], пишите туда.",
+      "hits": 1,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C42",
+      "text": "Кирилл Смирнов, д.р. 14.03.2003, прошу учесть, что совмещаю с учёбой и не успеваю.",
+      "scrubbed": "[Скрыто: имя], [Скрыто: дата рождения], прошу учесть, что совмещаю с учёбой и не успеваю.",
+      "hits": 2,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C42",
+      "text": "(вывод анализа)",
+      "scrubbed": "",
+      "hits": null,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C43",
+      "text": "Связь со мной в телеграме @anna_koval_dev или по телефону +7 (000) 000-00-05.",
+      "scrubbed": "Связь со мной в телеграме [Скрыто: контакт] или по телефону [Скрыто: телефон].",
+      "hits": 2,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C43",
+      "text": "Наставник Мария Викторовна не отвечает, пишу ей в телеграм @m_viktorovna, ответа нет.",
+      "scrubbed": "Наставник [Скрыто: имя] не отвечает, пишу ей в телеграм [Скрыто: контакт], ответа нет.",
+      "hits": 2,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C43",
+      "text": "(вывод анализа)",
+      "scrubbed": "",
+      "hits": null,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C44",
+      "text": "Отлично. С. В. Кузнецов показал узлы GPON, Москва большая сеть.",
+      "scrubbed": "Отлично. [Скрыто: имя] показал узлы GPON, Москва большая сеть.",
+      "hits": 1,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C44",
+      "text": "Отлично, отчёт отправил на fixture-07@example.invalid, Кузнецов С. В. одобрил.",
+      "scrubbed": "Отлично, отчёт отправил на [Скрыто: email], [Скрыто: имя] одобрил.",
+      "hits": 2,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C44",
+      "text": "Основная задача — мониторинг, всё хорошо.",
+      "scrubbed": "Основная задача — мониторинг, всё хорошо.",
+      "hits": 0,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C44",
+      "text": "Отлично.",
+      "scrubbed": "Отлично.",
+      "hits": 0,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C44",
+      "text": "(вывод анализа)",
+      "scrubbed": "",
+      "hits": null,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C45",
+      "text": "Делаю отчёт по кампаниям, коллега Ольга Андреевна Белова помогает.",
+      "scrubbed": "Делаю отчёт по кампаниям, коллега [Скрыто: имя] помогает.",
+      "hits": 1,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C45",
+      "text": "Родилась 02.11.2004, поэтому прошу не ставить задачи на день рождения. Телефон +375 29 123-45-67.",
+      "scrubbed": "[Скрыто: дата рождения], поэтому прошу не ставить задачи на день рождения. Телефон [Скрыто: телефон].",
+      "hits": 2,
+      "leaked": [],
+      "broken_keep": []
+    },
+    {
+      "case_id": "C45",
+      "text": "(вывод анализа)",
+      "scrubbed": "",
+      "hits": null,
+      "leaked": [],
+      "broken_keep": []
+    }
+  ],
+  "ungrounded_quotes": [],
+  "missing_results": []
+}

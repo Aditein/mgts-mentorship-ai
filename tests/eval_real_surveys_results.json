@@ -1,0 +1,792 @@
+{
+  "live_enabled": true,
+  "track1_qurena": {
+    "import_ms": 28185.2,
+    "pairs_loaded": 5,
+    "rows_intern": 29,
+    "rows_mentor": 30,
+    "warnings_count": 12,
+    "overview_radar_aspects_mode": "subscores"
+  },
+  "track2a_all_186_offline": {
+    "total_surveys": 186,
+    "import_ok": 186,
+    "pii_leaks": 0,
+    "elapsed_sec": 28.67,
+    "tp": 155,
+    "fp": 0,
+    "fn": 0,
+    "tn": 31,
+    "precision": 100.0,
+    "recall": 100.0,
+    "f1": 100.0,
+    "cause_accuracy": 100.0,
+    "cause_ok": 155,
+    "cause_total": 155,
+    "quiet_detected": 31,
+    "quiet_total": 31,
+    "quiet_fp_on_healthy": 0,
+    "overview_ms": 1555.5594,
+    "overview_waves": 4,
+    "per_scenario": {
+      "overload_burnout": {
+        "prob_ok": 31,
+        "cause_ok": 31
+      },
+      "overqualified_boredom": {
+        "prob_ok": 31,
+        "cause_ok": 31
+      },
+      "no_feedback": {
+        "prob_ok": 31,
+        "cause_ok": 31
+      },
+      "skill_gap": {
+        "prob_ok": 31,
+        "cause_ok": 31
+      },
+      "quiet_disengagement": {
+        "prob_ok": 31
+      },
+      "healthy_growth": {
+        "tn": 31,
+        "cause_ok": 31
+      }
+    }
+  },
+  "track2b_24_live_vs_offline": {
+    "live": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "cause_accuracy": 100.0,
+      "cause_ok": 20,
+      "cause_total": 20
+    },
+    "offline": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1": 100.0,
+      "cause_accuracy": 100.0,
+      "cause_ok": 20,
+      "cause_total": 20
+    },
+    "quiet_detected_live": "1/4",
+    "quotes_verified": "34/34",
+    "pii_leaks": 0,
+    "median_latency_sec": 5.96,
+    "cases": [
+      {
+        "survey_id": "S001",
+        "company": "Testograf",
+        "scales": [
+          "open_text"
+        ],
+        "scenario": "overload_burnout",
+        "expect_problem": true,
+        "expect_cause": "overload_burnout",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "overload_burnout",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overload_burnout",
+        "quotes": 1,
+        "latency_sec": 8.08,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S002",
+        "company": "AskYo",
+        "scales": [
+          "0-10_enps",
+          "1-4_or_1-7",
+          "open_text"
+        ],
+        "scenario": "overqualified_boredom",
+        "expect_problem": true,
+        "expect_cause": "overqualified_boredom",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "overqualified_boredom",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overqualified_boredom",
+        "quotes": 2,
+        "latency_sec": 5.31,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S004",
+        "company": "Corp-Academy",
+        "scales": [
+          "1-5",
+          "0-10_enps",
+          "open_text"
+        ],
+        "scenario": "no_feedback",
+        "expect_problem": true,
+        "expect_cause": "no_feedback",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "no_feedback",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "no_feedback",
+        "quotes": 1,
+        "latency_sec": 8.7,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S005",
+        "company": "Testograf (Habr)",
+        "scales": [
+          "likert_text",
+          "open_text"
+        ],
+        "scenario": "skill_gap",
+        "expect_problem": true,
+        "expect_cause": "skill_gap",
+        "live_status": "risk",
+        "live_risk": 96,
+        "live_cause": "skill_gap",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "skill_gap",
+        "quotes": 1,
+        "latency_sec": 6.69,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S006",
+        "company": "Huntflow",
+        "scales": [
+          "1-10",
+          "0-10_enps"
+        ],
+        "scenario": "quiet_disengagement",
+        "expect_problem": true,
+        "expect_cause": null,
+        "live_status": "watch",
+        "live_risk": 32,
+        "live_cause": "none",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overload_burnout",
+        "quotes": 1,
+        "latency_sec": 5.61,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S007",
+        "company": "SurveyMonkey",
+        "scales": [
+          "open_text"
+        ],
+        "scenario": "healthy_growth",
+        "expect_problem": false,
+        "expect_cause": "none",
+        "live_status": "growth",
+        "live_risk": 0,
+        "live_cause": "none",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "growth",
+        "off_cause": "none",
+        "quotes": 2,
+        "latency_sec": 6.72,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S016",
+        "company": "Typeform",
+        "scales": [
+          "open_text"
+        ],
+        "scenario": "overload_burnout",
+        "expect_problem": true,
+        "expect_cause": "overload_burnout",
+        "live_status": "risk",
+        "live_risk": 87,
+        "live_cause": "overload_burnout",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overload_burnout",
+        "quotes": 0,
+        "latency_sec": 5.28,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S022",
+        "company": "Qurena/mgts-code-of-the-city (МФТИ/Сколково, трек МГТС 2026)",
+        "scales": [
+          "1-10",
+          "open_text"
+        ],
+        "scenario": "overqualified_boredom",
+        "expect_problem": true,
+        "expect_cause": "overqualified_boredom",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "overqualified_boredom",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overqualified_boredom",
+        "quotes": 3,
+        "latency_sec": 6.01,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S024",
+        "company": "iamthelaughingsun/kod-goroda-mgts-docs",
+        "scales": [
+          "open_text"
+        ],
+        "scenario": "no_feedback",
+        "expect_problem": true,
+        "expect_cause": "no_feedback",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "no_feedback",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "no_feedback",
+        "quotes": 1,
+        "latency_sec": 6.71,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S025",
+        "company": "GitHub: usertour/usertour",
+        "scales": [
+          "open_text"
+        ],
+        "scenario": "skill_gap",
+        "expect_problem": true,
+        "expect_cause": "skill_gap",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "skill_gap",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "skill_gap",
+        "quotes": 1,
+        "latency_sec": 6.2,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S026",
+        "company": "GitHub: phuryn/pm-skills",
+        "scales": [
+          "0-10_enps"
+        ],
+        "scenario": "quiet_disengagement",
+        "expect_problem": true,
+        "expect_cause": null,
+        "live_status": "risk",
+        "live_risk": 74,
+        "live_cause": "none",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overload_burnout",
+        "quotes": 1,
+        "latency_sec": 4.36,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S027",
+        "company": "GitHub: microsoft/OMS-Agent-for-Linux",
+        "scales": [
+          "mixed_or_open"
+        ],
+        "scenario": "healthy_growth",
+        "expect_problem": false,
+        "expect_cause": "none",
+        "live_status": "growth",
+        "live_risk": 0,
+        "live_cause": "none",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "growth",
+        "off_cause": "none",
+        "quotes": 2,
+        "latency_sec": 5.81,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S028",
+        "company": "GitHub: cockroachlabs/open-sourced-interview-process",
+        "scales": [
+          "mixed_or_open"
+        ],
+        "scenario": "overload_burnout",
+        "expect_problem": true,
+        "expect_cause": "overload_burnout",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "overload_burnout",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overload_burnout",
+        "quotes": 1,
+        "latency_sec": 6.25,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S029",
+        "company": "GitHub: avinash201199/Paid-Internship-List",
+        "scales": [
+          "mixed_or_open"
+        ],
+        "scenario": "overqualified_boredom",
+        "expect_problem": true,
+        "expect_cause": "overqualified_boredom",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "overqualified_boredom",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overqualified_boredom",
+        "quotes": 2,
+        "latency_sec": 5.92,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S030",
+        "company": "GitHub: TsinghuaC3I/Awesome-RL-for-LRMs",
+        "scales": [
+          "0-10_enps",
+          "open_text"
+        ],
+        "scenario": "no_feedback",
+        "expect_problem": true,
+        "expect_cause": "no_feedback",
+        "live_status": "risk",
+        "live_risk": 96,
+        "live_cause": "no_feedback",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "no_feedback",
+        "quotes": 1,
+        "latency_sec": 6.12,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S031",
+        "company": "GitHub: changwookjun/nlp-paper",
+        "scales": [
+          "open_text"
+        ],
+        "scenario": "skill_gap",
+        "expect_problem": true,
+        "expect_cause": "skill_gap",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "skill_gap",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "skill_gap",
+        "quotes": 2,
+        "latency_sec": 6.03,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S032",
+        "company": "GitHub: Imbad0202/academic-research-skills",
+        "scales": [
+          "1-5",
+          "open_text"
+        ],
+        "scenario": "quiet_disengagement",
+        "expect_problem": true,
+        "expect_cause": null,
+        "live_status": "risk",
+        "live_risk": 58,
+        "live_cause": "overload_burnout",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overload_burnout",
+        "quotes": 2,
+        "latency_sec": 4.42,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S033",
+        "company": "GitHub: judge0/judge0",
+        "scales": [
+          "mixed_or_open"
+        ],
+        "scenario": "healthy_growth",
+        "expect_problem": false,
+        "expect_cause": "none",
+        "live_status": "growth",
+        "live_risk": 0,
+        "live_cause": "none",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "growth",
+        "off_cause": "none",
+        "quotes": 2,
+        "latency_sec": 5.17,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S034",
+        "company": "GitHub: zjukg/KG-LLM-Papers",
+        "scales": [
+          "open_text"
+        ],
+        "scenario": "overload_burnout",
+        "expect_problem": true,
+        "expect_cause": "overload_burnout",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "overload_burnout",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overload_burnout",
+        "quotes": 1,
+        "latency_sec": 5.06,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S035",
+        "company": "GitHub: ML4SCI/DeepLense",
+        "scales": [
+          "mixed_or_open"
+        ],
+        "scenario": "overqualified_boredom",
+        "expect_problem": true,
+        "expect_cause": "overqualified_boredom",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "overqualified_boredom",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overqualified_boredom",
+        "quotes": 2,
+        "latency_sec": 6.54,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S036",
+        "company": "GitHub: alirezarezvani/claude-skills",
+        "scales": [
+          "1-5"
+        ],
+        "scenario": "no_feedback",
+        "expect_problem": true,
+        "expect_cause": "no_feedback",
+        "live_status": "risk",
+        "live_risk": 87,
+        "live_cause": "no_feedback",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "no_feedback",
+        "quotes": 0,
+        "latency_sec": 6.3,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S037",
+        "company": "VK (Habr)",
+        "scales": [
+          "mixed_or_open"
+        ],
+        "scenario": "skill_gap",
+        "expect_problem": true,
+        "expect_cause": "skill_gap",
+        "live_status": "risk",
+        "live_risk": 100,
+        "live_cause": "skill_gap",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "skill_gap",
+        "quotes": 1,
+        "latency_sec": 5.17,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S038",
+        "company": "Авито (Habr)",
+        "scales": [
+          "mixed_or_open"
+        ],
+        "scenario": "quiet_disengagement",
+        "expect_problem": true,
+        "expect_cause": null,
+        "live_status": "risk",
+        "live_risk": 55,
+        "live_cause": "none",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "risk",
+        "off_cause": "overload_burnout",
+        "quotes": 1,
+        "latency_sec": 4.67,
+        "verdict": "PASS"
+      },
+      {
+        "survey_id": "S044",
+        "company": "Т-Банк (Habr)",
+        "scales": [
+          "likert_text"
+        ],
+        "scenario": "healthy_growth",
+        "expect_problem": false,
+        "expect_cause": "none",
+        "live_status": "growth",
+        "live_risk": 0,
+        "live_cause": "none",
+        "live_engine": "gigachat",
+        "live_model": "GigaChat-2",
+        "off_status": "growth",
+        "off_cause": "none",
+        "quotes": 3,
+        "latency_sec": 4.53,
+        "verdict": "PASS"
+      }
+    ]
+  },
+  "track3_sample_fixtures": {
+    "interns_mock": {
+      "pairs_loaded": 5,
+      "months_short": [
+        "Май",
+        "Июн",
+        "Июл",
+        "Авг",
+        "Сен",
+        "Окт"
+      ],
+      "warnings": 0,
+      "results": [
+        {
+          "id": "ST-01",
+          "status": "growth",
+          "risk": 0,
+          "cause": "none",
+          "engine": "gigachat"
+        },
+        {
+          "id": "ST-02",
+          "status": "risk",
+          "risk": 100,
+          "cause": "overload_burnout",
+          "engine": "gigachat"
+        },
+        {
+          "id": "ST-03",
+          "status": "growth",
+          "risk": 0,
+          "cause": "none",
+          "engine": "gigachat"
+        },
+        {
+          "id": "ST-04",
+          "status": "risk",
+          "risk": 100,
+          "cause": "no_feedback",
+          "engine": "gigachat"
+        },
+        {
+          "id": "ST-05",
+          "status": "risk",
+          "risk": 96,
+          "cause": "overqualified_boredom",
+          "engine": "gigachat"
+        }
+      ],
+      "overview_kpis": [
+        {
+          "key": "health",
+          "display": "40%"
+        },
+        {
+          "key": "risk",
+          "display": "3"
+        },
+        {
+          "key": "feedback",
+          "display": "4,28"
+        },
+        {
+          "key": "quiet",
+          "display": "1"
+        }
+      ]
+    },
+    "messy": {
+      "pairs_loaded": 5,
+      "months_short": [
+        "Май",
+        "Июн",
+        "Июл",
+        "Авг",
+        "Сен",
+        "Окт"
+      ],
+      "warnings": 8,
+      "results": [
+        {
+          "id": "ST-01",
+          "status": "growth",
+          "risk": 0,
+          "cause": "none",
+          "engine": "gigachat"
+        },
+        {
+          "id": "ST-02",
+          "status": "risk",
+          "risk": 100,
+          "cause": "overload_burnout",
+          "engine": "gigachat"
+        },
+        {
+          "id": "ST-03",
+          "status": "growth",
+          "risk": 0,
+          "cause": "none",
+          "engine": "gigachat"
+        },
+        {
+          "id": "ST-04",
+          "status": "risk",
+          "risk": 87,
+          "cause": "no_feedback",
+          "engine": "gigachat"
+        },
+        {
+          "id": "ST-05",
+          "status": "risk",
+          "risk": 72,
+          "cause": "overqualified_boredom",
+          "engine": "gigachat"
+        }
+      ],
+      "overview_kpis": [
+        {
+          "key": "health",
+          "display": "40%"
+        },
+        {
+          "key": "risk",
+          "display": "3"
+        },
+        {
+          "key": "feedback",
+          "display": "4,28"
+        },
+        {
+          "key": "quiet",
+          "display": "1"
+        }
+      ]
+    },
+    "sept_start": {
+      "pairs_loaded": 1,
+      "months_short": [
+        "Сен",
+        "Окт",
+        "Ноя",
+        "Дек",
+        "Янв",
+        "Фев"
+      ],
+      "warnings": 8,
+      "results": [
+        {
+          "id": "ST-02",
+          "status": "ok",
+          "risk": 15,
+          "cause": "none",
+          "engine": "gigachat"
+        }
+      ],
+      "overview_kpis": [
+        {
+          "key": "health",
+          "display": "100%"
+        },
+        {
+          "key": "risk",
+          "display": "0"
+        },
+        {
+          "key": "feedback",
+          "display": "4,50"
+        },
+        {
+          "key": "quiet",
+          "display": "0"
+        }
+      ]
+    },
+    "scale10_questions": {
+      "pairs_loaded": 1,
+      "months_short": [
+        "Сен",
+        "Окт",
+        "Ноя",
+        "Дек",
+        "Янв",
+        "Фев"
+      ],
+      "warnings": 11,
+      "results": [
+        {
+          "id": "ST-02",
+          "status": "watch",
+          "risk": 48,
+          "cause": "no_feedback",
+          "engine": "gigachat"
+        }
+      ],
+      "overview_kpis": [
+        {
+          "key": "health",
+          "display": "0%"
+        },
+        {
+          "key": "risk",
+          "display": "0"
+        },
+        {
+          "key": "feedback",
+          "display": "3,00"
+        },
+        {
+          "key": "quiet",
+          "display": "0"
+        }
+      ]
+    }
+  }
+}

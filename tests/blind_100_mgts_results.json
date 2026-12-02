@@ -1,0 +1,140 @@
+{
+  "total": 102,
+  "exact_3class": 94,
+  "exact_3class_pct": 92.2,
+  "binary_f1_pct": 95.2,
+  "binary_precision_pct": 100.0,
+  "binary_recall_pct": 90.9,
+  "binary_accuracy_pct": 94.1,
+  "tp": 60,
+  "fp": 0,
+  "fn": 6,
+  "tn": 36,
+  "confusion": {
+    "green->green": 36,
+    "green->yellow": 0,
+    "green->red": 0,
+    "yellow->green": 6,
+    "yellow->yellow": 28,
+    "yellow->red": 2,
+    "red->green": 0,
+    "red->yellow": 0,
+    "red->red": 30
+  },
+  "by_source": {
+    "Codex (OpenAI)": {
+      "total": 34,
+      "exact": 30,
+      "bin_tp": 18,
+      "bin_fp": 0,
+      "bin_fn": 4,
+      "bin_tn": 12
+    },
+    "Neon (Google)": {
+      "total": 34,
+      "exact": 32,
+      "bin_tp": 21,
+      "bin_fp": 0,
+      "bin_fn": 1,
+      "bin_tn": 12
+    },
+    "Hydrogen (Google)": {
+      "total": 34,
+      "exact": 32,
+      "bin_tp": 21,
+      "bin_fp": 0,
+      "bin_fn": 1,
+      "bin_tn": 12
+    }
+  },
+  "mismatches": [
+    {
+      "case_id": "CDX-03",
+      "generator": "Codex (OpenAI)",
+      "category": "предупреждение наставника о ближайшем риске",
+      "expected": "yellow",
+      "predicted": "green",
+      "status": "growth",
+      "risk": 0,
+      "diagnosis": "Адаптация выровнялась после мер HR",
+      "reason": "Показатели в норме (стажёр 4.29, наставник 4.17), значимых расхождений нет."
+    },
+    {
+      "case_id": "CDX-10",
+      "generator": "Codex (OpenAI)",
+      "category": "ранняя нехватка содержательной обратной связи",
+      "expected": "yellow",
+      "predicted": "green",
+      "status": "ok",
+      "risk": 0,
+      "diagnosis": "Неясная постановка задач и редкая обратная связь",
+      "reason": "Показатели в норме (стажёр 4, наставник 4), значимых расхождений нет. Все пункты анкеты одинаковы — «потолок шкалы», мягкий индикатор, не риск."
+    },
+    {
+      "case_id": "CDX-12",
+      "generator": "Codex (OpenAI)",
+      "category": "ранний сигнал вернулся при смене наставника",
+      "expected": "yellow",
+      "predicted": "green",
+      "status": "ok",
+      "risk": 12,
+      "diagnosis": "Адаптация выровнялась после мер HR",
+      "reason": "Показатели в норме (стажёр 4, наставник 4), значимых расхождений нет. Все пункты анкеты одинаковы — «потолок шкалы», мягкий индикатор, не риск."
+    },
+    {
+      "case_id": "CDX-33",
+      "generator": "Codex (OpenAI)",
+      "category": "первый содержательный сигнал во втором ответе стажёра",
+      "expected": "yellow",
+      "predicted": "green",
+      "status": "ok",
+      "risk": 0,
+      "diagnosis": "Стажировка идёт уверенно",
+      "reason": "Показатели в норме (стажёр 4.14, наставник 4.17), значимых расхождений нет."
+    },
+    {
+      "case_id": "NEO-08",
+      "generator": "Neon (Google)",
+      "category": "ранний_сигнал_во_2м_вопросе",
+      "expected": "yellow",
+      "predicted": "green",
+      "status": "ok",
+      "risk": 0,
+      "diagnosis": "Неясная постановка задач и редкая обратная связь",
+      "reason": "Показатели в норме (стажёр 3.86, наставник 4), значимых расхождений нет. Все пункты анкеты одинаковы — «потолок шкалы», мягкий индикатор, не риск."
+    },
+    {
+      "case_id": "NEO-19",
+      "generator": "Neon (Google)",
+      "category": "застревание_в_рутине_потеря_интереса",
+      "expected": "yellow",
+      "predicted": "red",
+      "status": "risk",
+      "risk": 60,
+      "diagnosis": "Есть сигнал, требующий внимания",
+      "reason": "Низкие оценки: Интерес к задачам — 2 (стажёр); Профессиональное развитие — 2 (стажёр). Те же пункты были ≤ 2 и в предыдущем месяце — проблема повторяется."
+    },
+    {
+      "case_id": "HYD-15",
+      "generator": "Hydrogen (Google)",
+      "category": "alarming_second_question",
+      "expected": "yellow",
+      "predicted": "green",
+      "status": "ok",
+      "risk": 12,
+      "diagnosis": "Стажировка идёт уверенно",
+      "reason": "Показатели в норме (стажёр 3.86, наставник 4), значимых расхождений нет. Все пункты анкеты одинаковы — «потолок шкалы», мягкий индикатор, не риск."
+    },
+    {
+      "case_id": "HYD-17",
+      "generator": "Hydrogen (Google)",
+      "category": "stagnation_routine_yellow",
+      "expected": "yellow",
+      "predicted": "red",
+      "status": "risk",
+      "risk": 74,
+      "diagnosis": "Недосказанность в паре — разный взгляд на задачи",
+      "reason": "Низкие оценки: Интерес к задачам — 2 (стажёр); Профессиональное развитие — 2 (стажёр). Те же пункты были ≤ 2 и в предыдущем месяце — проблема повторяется. Расхождение «Интерес / Профессиональное развитие ↔ Вовлеченность и инициативность»: стажёр 2, наставник 4 (разрыв +2)."
+    }
+  ]
+}
